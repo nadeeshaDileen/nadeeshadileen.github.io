@@ -32,7 +32,7 @@ export default function HomePage() {
       >
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-blue-800">
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
               Overview
             </p>
             <h2
@@ -70,7 +70,7 @@ export default function HomePage() {
               {skillGroups.map((group) => (
                 <div
                   key={group.category}
-                  className="rounded-2xl border border-white/60 bg-white/50 p-5 shadow-sm backdrop-blur-md"
+                  className="rounded-2xl border border-slate-200 bg-white p-5"
                 >
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     {group.category}
@@ -88,12 +88,12 @@ export default function HomePage() {
       {/* Featured Projects */}
       <section
         aria-labelledby="featured-projects-heading"
-        className="border-y border-white/40 bg-transparent py-16"
+        className="border-y border-slate-200 bg-white py-16"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-blue-800">
+              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
                 Selected Work
               </p>
               <h2
@@ -105,7 +105,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/projects/"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-800 hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800 hover:underline"
             >
               All projects & earlier work
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -127,7 +127,7 @@ export default function HomePage() {
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-blue-800">
+            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
               Writing
             </p>
             <h2
@@ -142,7 +142,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/writing/"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-800 hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800 hover:underline"
           >
             All articles on Medium
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -156,11 +156,11 @@ export default function HomePage() {
                 href={post.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-full flex-col justify-between rounded-2xl border border-white/50 bg-white/50 p-5 shadow-sm backdrop-blur-md transition hover:border-blue-500"
+                className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-emerald-700/50"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
-                    <span className="inline-flex items-center gap-1.5 font-medium text-blue-800">
+                    <span className="inline-flex items-center gap-1.5 font-medium text-emerald-800">
                       <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                       {post.partNumber ? `Part ${post.partNumber}` : "Medium"}
                     </span>
@@ -174,7 +174,7 @@ export default function HomePage() {
                       </time>
                     )}
                   </div>
-                  <h3 className="mt-2.5 text-base font-bold text-slate-900 group-hover:text-blue-800">
+                  <h3 className="mt-2.5 text-base font-bold text-slate-900 group-hover:text-emerald-800">
                     {post.title}
                   </h3>
                   {post.excerpt && (
@@ -184,7 +184,7 @@ export default function HomePage() {
                   )}
                 </div>
 
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-blue-800">
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-emerald-800">
                   Read on Medium
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>

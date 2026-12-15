@@ -8,7 +8,7 @@ export function ProjectCard({ project }: { project: FeaturedProject }) {
   const screenshot = getProjectScreenshot(project);
 
   return (
-    <article className="group flex w-full flex-col justify-between rounded-2xl border border-white/50 bg-white/50 p-6 shadow-sm backdrop-blur-md transition hover:border-blue-500">
+    <article className="group flex w-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition hover:border-emerald-700/50 hover:shadow-sm">
       <div>
         {screenshot && (
           <div className="mb-4 overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
@@ -27,7 +27,7 @@ export function ProjectCard({ project }: { project: FeaturedProject }) {
             {project.architectureTags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-800"
+                className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800"
               >
                 {tag}
               </span>
@@ -43,7 +43,7 @@ export function ProjectCard({ project }: { project: FeaturedProject }) {
         <h3 className="mt-3 text-lg font-bold tracking-tight text-slate-900">
           <Link
             href={`/projects/${project.slug}/`}
-            className="hover:text-blue-800"
+            className="hover:text-emerald-800"
           >
             {project.title}
           </Link>
@@ -61,7 +61,7 @@ export function ProjectCard({ project }: { project: FeaturedProject }) {
       <div className="mt-5 border-t border-slate-100 pt-4">
         <Link
           href={`/projects/${project.slug}/`}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-800 hover:underline"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800 hover:underline"
         >
           Read case study
           <ArrowRight

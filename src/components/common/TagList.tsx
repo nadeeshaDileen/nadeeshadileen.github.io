@@ -17,8 +17,8 @@ export function TagList({
           key={item}
           className={
             variant === "accent"
-              ? "rounded-md bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-800"
-              : "rounded-md border border-slate-200/80 bg-white/40 px-2 py-0.5 text-xs font-medium text-slate-700 backdrop-blur-sm"
+              ? "rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800"
+              : "rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-700"
           }
         >
           {item}
