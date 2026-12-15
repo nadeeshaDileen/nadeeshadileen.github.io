@@ -247,30 +247,16 @@ export function HeroSection({ profile, projects, assets }: HeroSectionProps) {
           ref={canvasWrapRef}
           className="sticky top-16 h-[74svh] min-h-[460px] w-full overflow-hidden sm:h-[82svh]"
         >
-          {/* 3D Canvas or fallback */}
+          {/* TEMPORARY: static banner image replacing 3D canvas */}
           <div className="absolute inset-0">
-            {webglFailed ? (
-              fallbackView
-            ) : mountCanvas ? (
-              <WebGLErrorBoundary fallback={fallbackView}>
-                <LazyHeroCanvas
-                  hasPhoto={assets.hasPhoto}
-                  hasPhotoCutout={assets.hasPhotoCutout}
-                  projects={projects}
-                  activeTag={activeTag}
-                  hoveredSlug={hoveredSlug}
-                  onHoverSlug={setHoveredSlug}
-                  onSelectProject={(slug) => router.push(`/projects/${slug}/`)}
-                  scrollProgressRef={scrollProgressRef}
-                  reducedMotion={reducedMotion}
-                  isInView={isInView}
-                  isTabVisible={isTabVisible}
-                  onWebGLError={() => setWebglFailed(true)}
-                />
-              </WebGLErrorBoundary>
-            ) : (
-              <HeroSkeleton />
-            )}
+            <Image
+              src="/hero-banner.png"
+              alt="Architect at desk overlooking Anuradhapura at sunrise"
+              fill
+              className="object-cover object-center"
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent" />
           </div>
 
           {/* Instant HTML headline overlay */}

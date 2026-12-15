@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -29,8 +30,14 @@ export function Navbar({ hasCvPdf }: { hasCvPdf: boolean }) {
           href="/"
           className="flex items-center gap-2.5 font-semibold tracking-tight text-slate-900"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold text-white">
-            N
+          <span className="relative flex h-7 w-7 overflow-hidden rounded-lg">
+            <Image
+              src="/photo.png"
+              alt={profile.shortName}
+              fill
+              className="object-cover object-top"
+              sizes="28px"
+            />
           </span>
           <span className="text-sm sm:text-base">{profile.shortName}</span>
           <span className="hidden text-xs font-normal text-slate-500 md:inline">
