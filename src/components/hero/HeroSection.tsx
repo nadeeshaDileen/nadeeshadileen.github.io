@@ -261,7 +261,7 @@ export function HeroSection({ profile, projects, assets }: HeroSectionProps) {
 
           {/* Instant HTML headline overlay */}
           <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-between px-4 py-6 sm:px-6 sm:py-10">
-            <div className="pointer-events-auto max-w-xl rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-sm backdrop-blur-md sm:p-7">
+            <div className="pointer-events-auto max-w-xl rounded-2xl border border-white/50 bg-white/30 p-5 shadow-sm backdrop-blur-md sm:p-7">
               <div className="mb-2.5 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600">
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-800">
                   <MapPin className="h-3 w-3" aria-hidden="true" />
