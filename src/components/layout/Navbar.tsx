@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -23,14 +24,28 @@ export function Navbar({ hasCvPdf }: { hasCvPdf: boolean }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-white/40 bg-white/60 shadow-sm backdrop-blur-xl">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-blue-950/5"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-white/60"
+      />
+      <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
           className="flex items-center gap-2.5 font-semibold tracking-tight text-slate-900"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold text-white">
-            N
+          <span className="relative flex h-7 w-7 overflow-hidden rounded-lg">
+            <Image
+              src="/photo.png"
+              alt={profile.shortName}
+              fill
+              className="object-cover object-top"
+              sizes="28px"
+            />
           </span>
           <span className="text-sm sm:text-base">{profile.shortName}</span>
           <span className="hidden text-xs font-normal text-slate-500 md:inline">
@@ -48,8 +63,8 @@ export function Navbar({ hasCvPdf }: { hasCvPdf: boolean }) {
                 aria-current={active ? "page" : undefined}
                 className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                   active
-                    ? "bg-emerald-50 text-emerald-800"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "bg-blue-50 text-blue-800"
+                    : "text-slate-600 hover:bg-white/50 hover:text-slate-900"
                 }`}
               >
                 {item.label}
@@ -58,7 +73,7 @@ export function Navbar({ hasCvPdf }: { hasCvPdf: boolean }) {
           })}
           <Link
             href="/#contact"
-            className="ml-2 rounded-lg bg-emerald-700 px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-emerald-800"
+            className="ml-2 rounded-lg border border-blue-400/60 bg-gradient-to-b from-blue-500 to-blue-700 px-3.5 py-1.5 text-sm font-semibold text-white transition hover:from-blue-400 hover:to-blue-600"
           >
             Contact
           </Link>
@@ -67,7 +82,7 @@ export function Navbar({ hasCvPdf }: { hasCvPdf: boolean }) {
               href="/cv.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+              className="ml-1 rounded-lg border border-slate-200/80 bg-white/40 px-3 py-1.5 text-sm font-medium text-slate-700 backdrop-blur-sm transition hover:border-blue-400/60 hover:text-blue-800"
             >
               CV
             </a>
@@ -80,7 +95,7 @@ export function Navbar({ hasCvPdf }: { hasCvPdf: boolean }) {
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200/80 bg-white/40 text-slate-700 backdrop-blur-sm hover:border-blue-400/60 hover:text-blue-800 md:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -90,7 +105,7 @@ export function Navbar({ hasCvPdf }: { hasCvPdf: boolean }) {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="border-t border-slate-200 bg-white px-4 py-3 md:hidden"
+          className="border-t border-white/50 bg-white/80 px-4 py-3 backdrop-blur-xl md:hidden"
         >
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
@@ -103,8 +118,8 @@ export function Navbar({ hasCvPdf }: { hasCvPdf: boolean }) {
                     aria-current={active ? "page" : undefined}
                     className={`block rounded-lg px-3 py-2 text-sm font-medium ${
                       active
-                        ? "bg-emerald-50 text-emerald-800"
-                        : "text-slate-700 hover:bg-slate-50"
+                        ? "bg-blue-50 text-blue-800"
+                        : "text-slate-700 hover:bg-white/60"
                     }`}
                   >
                     {item.label}
@@ -116,7 +131,7 @@ export function Navbar({ hasCvPdf }: { hasCvPdf: boolean }) {
               <Link
                 href="/#contact"
                 onClick={() => setOpen(false)}
-                className="mt-1 block rounded-lg bg-emerald-700 px-3 py-2 text-center text-sm font-semibold text-white"
+                className="mt-1 block rounded-lg border border-blue-400/60 bg-gradient-to-b from-blue-500 to-blue-700 px-3 py-2 text-center text-sm font-semibold text-white hover:from-blue-400 hover:to-blue-600"
               >
                 Contact
               </Link>
@@ -128,7 +143,7 @@ export function Navbar({ hasCvPdf }: { hasCvPdf: boolean }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
-                  className="mt-1 block rounded-lg border border-slate-200 px-3 py-2 text-center text-sm font-medium text-slate-700"
+                  className="mt-1 block rounded-lg border border-slate-200/80 bg-white/40 px-3 py-2 text-center text-sm font-medium text-slate-700 backdrop-blur-sm"
                 >
                   Download CV
                 </a>

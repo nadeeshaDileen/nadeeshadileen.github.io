@@ -30,11 +30,11 @@ interface HeroSectionProps {
 function HeroSkeleton() {
   return (
     <div
-      className="relative h-full w-full overflow-hidden bg-gradient-to-b from-amber-100/70 via-emerald-50/70 to-emerald-100/80"
+      className="relative h-full w-full overflow-hidden bg-gradient-to-b from-sky-100/70 via-blue-50/70 to-blue-100/80"
       aria-hidden="true"
     >
-      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-emerald-900/15 to-transparent" />
-      <div className="absolute bottom-6 right-6 rounded-full border border-emerald-900/10 bg-white/80 px-3 py-1 text-xs font-medium text-slate-600 backdrop-blur-sm">
+      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-blue-950/15 to-transparent" />
+      <div className="absolute bottom-6 right-6 rounded-full border border-blue-950/10 bg-white/80 px-3 py-1 text-xs font-medium text-slate-600 backdrop-blur-sm">
         Loading Anuradhapura view...
       </div>
     </div>
@@ -85,7 +85,7 @@ function StaticHeroFallback({ hasHeroFallback }: { hasHeroFallback: boolean }) {
 
   return (
     <div
-      className="relative flex h-full w-full items-end justify-end overflow-hidden bg-gradient-to-b from-amber-50 via-emerald-50 to-emerald-100"
+      className="relative flex h-full w-full items-end justify-end overflow-hidden bg-gradient-to-b from-sky-50 via-blue-50 to-blue-100"
       aria-label="Stylised Anuradhapura horizon"
     >
       <svg
@@ -239,7 +239,7 @@ export function HeroSection({ profile, projects, assets }: HeroSectionProps) {
     <section
       ref={containerRef}
       aria-label="Introduction and interactive Anuradhapura architecture map"
-      className="relative border-b border-slate-200 bg-[#f8faf9]"
+      className="relative border-b border-white/40 bg-transparent"
     >
       {/* Scroll track for camera journey */}
       <div className="relative min-h-[115vh] sm:min-h-[138vh]">
@@ -247,37 +247,23 @@ export function HeroSection({ profile, projects, assets }: HeroSectionProps) {
           ref={canvasWrapRef}
           className="sticky top-16 h-[74svh] min-h-[460px] w-full overflow-hidden sm:h-[82svh]"
         >
-          {/* 3D Canvas or fallback */}
+          {/* TEMPORARY: static banner image replacing 3D canvas */}
           <div className="absolute inset-0">
-            {webglFailed ? (
-              fallbackView
-            ) : mountCanvas ? (
-              <WebGLErrorBoundary fallback={fallbackView}>
-                <LazyHeroCanvas
-                  hasPhoto={assets.hasPhoto}
-                  hasPhotoCutout={assets.hasPhotoCutout}
-                  projects={projects}
-                  activeTag={activeTag}
-                  hoveredSlug={hoveredSlug}
-                  onHoverSlug={setHoveredSlug}
-                  onSelectProject={(slug) => router.push(`/projects/${slug}/`)}
-                  scrollProgressRef={scrollProgressRef}
-                  reducedMotion={reducedMotion}
-                  isInView={isInView}
-                  isTabVisible={isTabVisible}
-                  onWebGLError={() => setWebglFailed(true)}
-                />
-              </WebGLErrorBoundary>
-            ) : (
-              <HeroSkeleton />
-            )}
+            <Image
+              src="/hero-banner.png"
+              alt="Architect at desk overlooking Anuradhapura at sunrise"
+              fill
+              className="object-cover object-center"
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent" />
           </div>
 
           {/* Instant HTML headline overlay */}
           <div className="pointer-events-none relative z-10 mx-auto flex h-full max-w-6xl flex-col justify-between px-4 py-6 sm:px-6 sm:py-10">
-            <div className="pointer-events-auto max-w-xl rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-sm backdrop-blur-md sm:p-7">
+            <div className="pointer-events-auto max-w-xl rounded-2xl border border-white/60 border-t border-white/80 bg-white/40 p-5 shadow-xl backdrop-blur-2xl sm:p-7">
               <div className="mb-2.5 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600">
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 font-semibold text-emerald-800">
+                <span className="inline-flex items-center gap-1 rounded-full border border-blue-200/60 bg-blue-50/80 px-2.5 py-0.5 font-semibold text-blue-800">
                   <MapPin className="h-3 w-3" aria-hidden="true" />
                   {profile.hometown}, {profile.location}
                 </span>
@@ -295,14 +281,14 @@ export function HeroSection({ profile, projects, assets }: HeroSectionProps) {
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <Link
                   href="/projects/"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-blue-400/60 bg-gradient-to-b from-blue-500 to-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:from-blue-400 hover:to-blue-600"
                 >
                   View projects
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200/80 bg-white/40 px-4 py-2.5 text-sm font-semibold text-slate-800 backdrop-blur-sm transition hover:border-blue-400/60 hover:text-blue-800"
                 >
                   Contact
                   <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
@@ -312,7 +298,7 @@ export function HeroSection({ profile, projects, assets }: HeroSectionProps) {
                     href="/cv.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-emerald-800 underline-offset-4 hover:underline"
+                    className="inline-flex items-center rounded-lg px-3 py-2 text-sm font-semibold text-blue-800 underline-offset-4 hover:underline"
                   >
                     Download CV
                   </a>
@@ -321,7 +307,7 @@ export function HeroSection({ profile, projects, assets }: HeroSectionProps) {
             </div>
 
             <div className="hidden sm:flex items-center justify-between text-xs font-medium text-slate-700">
-              <span className="rounded-full border border-slate-200/80 bg-white/85 px-3 py-1 backdrop-blur-sm">
+              <span className="rounded-full border border-white/50 bg-white/40 px-3 py-1 text-slate-700 backdrop-blur-md">
                 Scroll to rise above Anuradhapura and inspect the architecture map
               </span>
             </div>
@@ -330,11 +316,11 @@ export function HeroSection({ profile, projects, assets }: HeroSectionProps) {
       </div>
 
       {/* Accessible HTML architecture map filter & mirror links */}
-      <div className="border-t border-slate-200 bg-white">
+      <div className="border-t border-white/50 bg-white/40 backdrop-blur-md">
         <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-600">
-              <Compass className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+              <Compass className="h-4 w-4 text-blue-700" aria-hidden="true" />
               <span>Architecture Map</span>
             </div>
 
@@ -353,8 +339,8 @@ export function HeroSection({ profile, projects, assets }: HeroSectionProps) {
                     onClick={() => setActiveTag(tag)}
                     className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                       selected
-                        ? "bg-emerald-700 text-white"
-                        : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-emerald-600/40 hover:text-emerald-800"
+                        ? "bg-blue-700 text-white"
+                        : "border border-slate-200/80 bg-white/40 text-slate-700 backdrop-blur-sm hover:border-blue-400/60 hover:text-blue-800"
                     }`}
                   >
                     {tag}
@@ -381,9 +367,9 @@ export function HeroSection({ profile, projects, assets }: HeroSectionProps) {
                     className={`block rounded-lg border px-3 py-2.5 text-left transition ${
                       matches
                         ? isHighlighted
-                          ? "border-emerald-700 bg-emerald-50"
-                          : "border-slate-200 bg-white hover:border-emerald-600/60 hover:bg-emerald-50/40"
-                        : "border-slate-100 bg-slate-50/60 opacity-55"
+                          ? "border-blue-500 bg-blue-50/60"
+                          : "border-white/60 bg-white/50 backdrop-blur-md hover:border-blue-500"
+                        : "border-slate-200/60 bg-white/30 opacity-55"
                     }`}
                   >
                     <span className="block truncate text-xs font-semibold text-slate-900">
