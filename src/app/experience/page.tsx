@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Award, Briefcase, FileDown, GraduationCap, Presentation } from "lucide-react";
 import {
   assetsManifest,
@@ -17,6 +18,34 @@ export const metadata: Metadata = {
     description: `Career timeline, lecturing, education, and certifications for ${profile.name}.`,
   },
 };
+
+function OrgLogo({ name, logo }: { name: string; logo?: string }) {
+  return (
+    <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white">
+      {logo ? (
+        <Image src={logo} alt="" fill sizes="44px" className="object-contain p-1" />
+      ) : (
+        <span className="text-sm font-bold text-slate-500" aria-hidden="true">
+          {name.charAt(0)}
+        </span>
+      )}
+    </span>
+  );
+}
+
+function OrgName({ name, url }: { name: string; url?: string }) {
+  if (!url) return <>{name}</>;
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="hover:text-emerald-800 hover:underline"
+    >
+      {name}
+    </a>
+  );
+}
 
 export default function ExperiencePage() {
   return (
@@ -70,16 +99,21 @@ export default function ExperiencePage() {
                 className="absolute -left-[31px] top-6 h-3 w-3 rounded-full border-2 border-white bg-emerald-700"
                 aria-hidden="true"
               />
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="text-base font-bold text-slate-900">{item.role}</h3>
-                <span className="text-xs font-semibold text-emerald-800">
-                  {item.period}
-                </span>
+              <div className="flex items-start gap-3">
+                <OrgLogo name={item.organization} logo={item.logo} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                    <h3 className="text-base font-bold text-slate-900">{item.role}</h3>
+                    <span className="text-xs font-semibold text-emerald-800">
+                      {item.period}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-sm font-medium text-slate-600">
+                    <OrgName name={item.organization} url={item.url} />
+                    {item.location ? `, ${item.location}` : ""}
+                  </p>
+                </div>
               </div>
-              <p className="mt-0.5 text-sm font-medium text-slate-600">
-                {item.organization}
-                {item.location ? `, ${item.location}` : ""}
-              </p>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700">
                 {item.highlights.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
@@ -108,15 +142,20 @@ export default function ExperiencePage() {
               key={`${item.role}-${item.organization}`}
               className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6"
             >
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="text-base font-bold text-slate-900">{item.role}</h3>
-                <span className="text-xs font-semibold text-emerald-800">
-                  {item.period}
-                </span>
+              <div className="flex items-start gap-3">
+                <OrgLogo name={item.organization} logo={item.logo} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                    <h3 className="text-base font-bold text-slate-900">{item.role}</h3>
+                    <span className="text-xs font-semibold text-emerald-800">
+                      {item.period}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-sm font-medium text-slate-600">
+                    <OrgName name={item.organization} url={item.url} />
+                  </p>
+                </div>
               </div>
-              <p className="mt-0.5 text-sm font-medium text-slate-600">
-                {item.organization}
-              </p>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
                 {item.highlights.map((bullet) => (
                   <li key={bullet}>{bullet}</li>
@@ -145,11 +184,16 @@ export default function ExperiencePage() {
               key={item.qualification}
               className="flex flex-col justify-between gap-1 rounded-2xl border border-slate-200 bg-white p-5 sm:flex-row sm:items-center"
             >
-              <div>
-                <h3 className="text-sm font-bold text-slate-900 sm:text-base">
-                  {item.qualification}
-                </h3>
-                <p className="mt-0.5 text-sm text-slate-600">{item.institution}</p>
+              <div className="flex items-center gap-3">
+                <OrgLogo name={item.institution} logo={item.logo} />
+                <div>
+                  <h3 className="text-sm font-bold text-slate-900 sm:text-base">
+                    {item.qualification}
+                  </h3>
+                  <p className="mt-0.5 text-sm text-slate-600">
+                    <OrgName name={item.institution} url={item.url} />
+                  </p>
+                </div>
               </div>
               {item.date && (
                 <span className="shrink-0 text-xs font-semibold text-emerald-800">

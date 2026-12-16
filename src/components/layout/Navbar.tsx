@@ -30,12 +30,12 @@ export function Navbar({ hasCvPdf }: { hasCvPdf: boolean }) {
           href="/"
           className="flex items-center gap-2.5 font-semibold tracking-tight text-slate-900"
         >
-          <span className="relative flex h-7 w-7 overflow-hidden rounded-lg">
+          <span className="relative flex h-7 w-7 overflow-hidden rounded-lg bg-white">
             <Image
-              src="/photo.png"
+              src="/avatar.jpg"
               alt={profile.shortName}
               fill
-              className="object-cover object-top"
+              className="object-cover"
               sizes="28px"
             />
           </span>
