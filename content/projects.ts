@@ -23,10 +23,19 @@ export interface ArchitectureEdge {
   label?: string;
 }
 
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
+
 export interface FeaturedProject {
   slug: string;
   title: string;
   organization?: string;
+  /** e.g. "Live", "Waitlist open" */
+  status?: string;
+  /** External links such as the live site or product page */
+  links?: ProjectLink[];
   summary: string;
   architectureTags: ArchitectureTag[];
   /** Optional relative path under /public/projects/, e.g. "/projects/qr-flash.png" */
@@ -36,6 +45,23 @@ export interface FeaturedProject {
   problem?: string;
   role: string;
   whatIBuilt: string[];
+  /** Extra product screenshots shown in a gallery on the project page. */
+  gallery?: {
+    src: string;
+    alt: string;
+    caption: string;
+    width: number;
+    height: number;
+  }[];
+  /** Pre-rendered diagrams in /public. When set, shown instead of the node diagram. */
+  architectureDiagrams?: {
+    title: string;
+    svg: string;
+    png: string;
+    alt: string;
+    width: number;
+    height: number;
+  }[];
   architecture?: {
     nodes: ArchitectureNode[];
     edges: ArchitectureEdge[];
@@ -51,6 +77,125 @@ export interface EarlierWorkItem {
 }
 
 export const featuredProjects: FeaturedProject[] = [
+  {
+    slug: "dreammeets",
+    title: "DreamMeets",
+    organization: "QrioMatrix",
+    status: "Live · waitlist open",
+    links: [
+      { label: "Visit DreamMeets", href: "https://dreameets.com/" },
+      { label: "Product page at QrioMatrix", href: "https://qriomatrix.com/products/dreammeets/" },
+    ],
+    summary:
+      "A premium time-marketplace that lets fans book short, real moments with verified celebrities and industry experts, with identity verification, host-controlled access and secure payments.",
+    architectureTags: ["Frontend", "API", "Events", "Data"],
+    mapPosition: [-2.8, 1.4, -8.5],
+    problem:
+      "Meeting a favourite public figure or industry leader is out of reach for most people, and busy personalities have no safe, structured way to open up their spare time. DreamMeets turns idle micro-time, such as travel breaks, meals and downtime between events, into bookable experiences, while keeping the personality in control of who they meet and on what terms.",
+    role: "Played the main engineering role on the QrioMatrix team: designed the serverless architecture end to end, built the web app and backend integration, and implemented the PayHere payment flow.",
+    whatIBuilt: [
+      "Designed the full-stack architecture: a Next.js 16 web app talking to a serverless AWS backend through a single AppSync GraphQL API",
+      "Built the frontend with React 19, TypeScript and Tailwind, using Amplify v6 for auth and TanStack Query for caching, optimistic updates and real-time notification pushes",
+      "Implemented the backend as one Lambda function per business domain (profiles and organizations, availability and requests, meetups and payments, subscriptions, verification and platform admin, notifications) on a DynamoDB single-table design",
+      "Modelled the booking lifecycle with state machines: request, platform shortlist, Dream Person approval, payment, meeting coordination and completion with a one-time code",
+      "Integrated PayHere for one-off booking payments and recurring premium subscriptions, with signed checkout requests and webhook verification",
+      "Implemented authentication and access control with Cognito (email and Google sign-in, guest access), organization roles for Dream Person teams, and platform admin groups",
+      "Built event-driven processing with EventBridge and one-time schedules for payment deadlines and grace periods, plus email through SES and SMS one-time codes",
+      "Provisioned everything as code with AWS CDK and set up CI/CD with GitHub Actions across DEV, SQA, UAT and production environments",
+    ],
+    gallery: [
+      {
+        src: "/projects/dreammeets-dashboard.webp",
+        alt: "DreamMeets Dream Person dashboard with pending reviews, active slots, monthly earnings, quick actions and performance metrics",
+        caption: "Dream Person dashboard: pending reviews, active slots, earnings and performance at a glance",
+        width: 1600,
+        height: 728,
+      },
+      {
+        src: "/projects/dreammeets-shortlist.webp",
+        alt: "DreamMeets platform shortlist showing availability slots with platform-curated fan requests and a privacy-first matching notice",
+        caption: "Platform shortlist: the platform pre-screens fan requests, and fan identities stay protected until the Dream Person accepts",
+        width: 1600,
+        height: 728,
+      },
+      {
+        src: "/projects/dreammeets-requests.webp",
+        alt: "DreamMeets fan requests page with status tabs and a verification required prompt",
+        caption: "Fan requests: track every request by status, with verification required before a fan can submit",
+        width: 1600,
+        height: 768,
+      },
+      {
+        src: "/projects/dreammeets-account.webp",
+        alt: "DreamMeets account settings page with profile information, verification prompt and a notifications panel",
+        caption: "Account settings with in-app notifications delivered in real time",
+        width: 1600,
+        height: 768,
+      },
+    ],
+    architectureDiagrams: [
+      {
+        title: "Full application architecture",
+        svg: "/projects/dreammeets-app-architecture.svg",
+        png: "/projects/dreammeets-app-architecture.png",
+        alt: "DreamMeets layered application architecture: people, the Next.js frontend with Amplify client, an integration layer of Cognito, AppSync GraphQL, S3 and a payment webhook, domain Lambda functions, DynamoDB, EventBridge, SES and PayHere.",
+        width: 1700,
+        height: 1130,
+      },
+      {
+        title: "AWS infrastructure",
+        svg: "/projects/dreammeets-architecture.svg",
+        png: "/projects/dreammeets-architecture.png",
+        alt: "DreamMeets serverless AWS architecture: browser client, CloudFront and S3, AppSync GraphQL and API Gateway, Lambda compute, Cognito identity, DynamoDB single table, EventBridge eventing, SES and SNS messaging, with GitHub Actions and AWS CDK for delivery.",
+        width: 2700,
+        height: 1454,
+      },
+    ],
+    architecture: {
+      nodes: [
+        { id: "web", label: "Next.js web app", detail: "Hosted on AWS Amplify", tag: "Frontend", column: 0 },
+        { id: "api", label: "Serverless API", detail: "Booking, requests and host controls", tag: "API", column: 1 },
+        { id: "trust", label: "Verification & ranking", detail: "Verified personalities, user scoring", tag: "API", column: 1 },
+        { id: "payhere", label: "PayHere", detail: "Payments for bookings", tag: "API", column: 2 },
+        { id: "data", label: "Profiles & bookings data", detail: "Personalities, users, requests", tag: "Data", column: 2 },
+      ],
+      edges: [
+        { from: "web", to: "api", label: "Requests" },
+        { from: "api", to: "trust" },
+        { from: "api", to: "payhere", label: "Payments" },
+        { from: "api", to: "data" },
+      ],
+    },
+    keyDecisions: [
+      "One GraphQL contract for every client, with three AppSync auth modes: signed-in users, guests through the identity pool, and an API key. Guests can browse Dream People without an account, while mutations stay restricted to signed-in users",
+      "One Lambda per business domain instead of one per resolver, which keeps deployments small and puts each domain's rules in one place",
+      "A DynamoDB single-table design with on-demand capacity, chosen for predictable access patterns and low running cost for an early-stage marketplace",
+      "Explicit state machines for meetup requests, meetups and payments, so an illegal status change fails loudly and every transition leaves an audit record and publishes an event",
+      "EventBridge Scheduler for payment deadlines: two one-time schedules per meetup mark a payment overdue and then cancel it after a grace period, so no polling job is needed",
+      "Payments confirmed only by a signed PayHere webhook, never by the browser redirect, so a user cannot mark a booking as paid from the client",
+      "Trust built into the product: verified Dream People, identity-verified users, and a platform team that sits between fans and personalities to shortlist and coordinate",
+    ],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "TanStack Query",
+      "AWS Amplify",
+      "AWS AppSync",
+      "GraphQL",
+      "AWS Lambda",
+      "DynamoDB",
+      "Amazon Cognito",
+      "EventBridge",
+      "Amazon S3",
+      "CloudFront",
+      "Amazon SES",
+      "PayHere",
+      "AWS CDK",
+      "GitHub Actions",
+    ],
+  },
   {
     slug: "healthcare-platform-modernization",
     title: "Healthcare platform modernization",
@@ -228,32 +373,6 @@ export const featuredProjects: FeaturedProject[] = [
       "Adopted serverless infrastructure with AWS Media Services to target availability and low latency for live events",
     ],
     stack: ["React", "MUI", "Node.js", "TypeScript", "AWS Media Services"],
-  },
-  {
-    slug: "dreammeets",
-    title: "DreamMeets",
-    summary:
-      "Live SaaS platform connecting users with high-profile people across fields, built with Next.js on AWS Amplify, AWS serverless, and PayHere.",
-    architectureTags: ["Frontend", "API"],
-    mapPosition: [-2.8, 1.4, -8.5],
-    role: "Played the main engineering role within the team and implemented the PayHere payment integration.",
-    whatIBuilt: [
-      "Built a live SaaS platform for booking meetings with high-profile individuals across fields",
-      "Delivered a Next.js front end hosted on AWS Amplify backed by an AWS serverless backend",
-      "Implemented the PayHere payment integration",
-    ],
-    architecture: {
-      nodes: [
-        { id: "web", label: "Next.js Front End", detail: "AWS Amplify", tag: "Frontend", column: 0 },
-        { id: "api", label: "AWS Serverless Backend", detail: "API & booking flows", tag: "API", column: 1 },
-        { id: "payhere", label: "PayHere", detail: "Payment integration", tag: "API", column: 2 },
-      ],
-      edges: [
-        { from: "web", to: "api" },
-        { from: "api", to: "payhere" },
-      ],
-    },
-    stack: ["Next.js", "AWS Amplify", "AWS Serverless", "PayHere"],
   },
 ];
 

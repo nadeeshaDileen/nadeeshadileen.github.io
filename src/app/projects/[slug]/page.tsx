@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import {
   featuredProjects,
   getProjectScreenshot,
@@ -84,6 +84,32 @@ export default async function ProjectDetailPage({
         <p className="mt-3 text-base leading-relaxed text-slate-700 sm:text-lg">
           {project.summary}
         </p>
+        {(project.status || (project.links && project.links.length > 0)) && (
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            {project.status && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden="true" />
+                {project.status}
+              </span>
+            )}
+            {project.links?.map((link, index) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={
+                  index === 0
+                    ? "inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800"
+                    : "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
+                }
+              >
+                {link.label}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        )}
       </header>
 
       {screenshot && (
@@ -143,7 +169,81 @@ export default async function ProjectDetailPage({
           </section>
         )}
 
-        {project.architecture && project.architecture.nodes.length > 0 && (
+        {project.gallery && project.gallery.length > 0 && (
+          <section aria-labelledby="gallery-heading">
+            <h2
+              id="gallery-heading"
+              className="text-lg font-bold tracking-tight text-slate-900"
+            >
+              Product screens
+            </h2>
+            <div className="mt-3 grid gap-5 sm:grid-cols-2">
+              {project.gallery.map((shot) => (
+                <figure
+                  key={shot.src}
+                  className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
+                >
+                  <a
+                    href={shot.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open full-size screenshot: ${shot.caption}`}
+                  >
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      width={shot.width}
+                      height={shot.height}
+                      className="h-auto w-full"
+                    />
+                  </a>
+                  <figcaption className="border-t border-slate-200 px-4 py-2.5 text-xs leading-relaxed text-slate-600">
+                    {shot.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+        {project.architectureDiagrams && project.architectureDiagrams.length > 0 && (
+          <section aria-labelledby="architecture-heading">
+            <h2
+              id="architecture-heading"
+              className="text-lg font-bold tracking-tight text-slate-900"
+            >
+              Architecture
+            </h2>
+            <div className="mt-3 space-y-8">
+              {project.architectureDiagrams.map((diagram) => (
+                <div key={diagram.svg}>
+                  <h3 className="text-sm font-semibold text-slate-700">{diagram.title}</h3>
+                  <figure className="mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                    <a
+                      href={diagram.png}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block overflow-x-auto"
+                      aria-label={`Open the full-size ${diagram.title} diagram in a new tab`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={diagram.svg}
+                        alt={diagram.alt}
+                        width={diagram.width}
+                        height={diagram.height}
+                        className="h-auto w-full min-w-[720px]"
+                      />
+                    </a>
+                    <figcaption className="border-t border-slate-200 px-4 py-2.5 text-xs text-slate-600">
+                      Select the diagram to open it full size. On small screens, scroll sideways.
+                    </figcaption>
+                  </figure>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+        {!project.architectureDiagrams && project.architecture && project.architecture.nodes.length > 0 && (
           <section aria-labelledby="architecture-heading">
             <h2
               id="architecture-heading"

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1130" viewBox="0 0 1700 1130" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a-37474f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker><marker id="a-e65100" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e65100"/></marker><marker id="a-5e35b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="a-2e7d32" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="a-8e24aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8e24aa"/></marker><marker id="a-9e9e9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9e9e9e"/></marker></defs>
+<rect width="1700" height="1130" fill="#fff"/>
+<text x="850.0" y="38" font-size="28" font-weight="700" text-anchor="middle" fill="#212121">DreamMeets: full application architecture</text>
+<text x="850.0" y="60" font-size="14" text-anchor="middle" fill="#607d8b">Frontend, integration layer and serverless backend on AWS</text>
+<rect x="30" y="80" width="1410" height="100" rx="14" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.6"/>
+<text x="48" y="106" font-size="16" font-weight="700" fill="#263238">1  People</text>
+<rect x="30" y="200" width="1410" height="160" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.6"/>
+<text x="48" y="226" font-size="16" font-weight="700" fill="#263238">2  Frontend: Next.js web app</text>
+<rect x="30" y="390" width="1410" height="150" rx="14" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.6"/>
+<text x="48" y="416" font-size="16" font-weight="700" fill="#263238">3  Integration layer</text>
+<rect x="30" y="570" width="1410" height="215" rx="14" fill="#fff8e1" stroke="#f9a825" stroke-width="1.6"/>
+<text x="48" y="596" font-size="16" font-weight="700" fill="#263238">4  Backend: serverless</text>
+<rect x="30" y="815" width="1410" height="170" rx="14" fill="#e8f5e9" stroke="#43a047" stroke-width="1.6"/>
+<text x="48" y="841" font-size="16" font-weight="700" fill="#263238">5  Data and async</text>
+<rect x="1470" y="200" width="200" height="340" rx="14" fill="#eceff1" stroke="#78909c" stroke-width="1.6"/>
+<text x="1488" y="226" font-size="16" font-weight="700" fill="#263238">External</text>
+<rect x="60" y="112" width="300" height="56" rx="10" fill="#fff" stroke="#455a64" stroke-width="1.6"/>
+<text x="210.0" y="135.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Guest</text>
+<text x="210.0" y="153.0" font-size="12" text-anchor="middle" fill="#455a64">browse people, view availability</text>
+<rect x="400" y="112" width="300" height="56" rx="10" fill="#fff" stroke="#455a64" stroke-width="1.6"/>
+<text x="550.0" y="135.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Fan</text>
+<text x="550.0" y="153.0" font-size="12" text-anchor="middle" fill="#455a64">request, pay, subscribe, review</text>
+<rect x="740" y="112" width="300" height="56" rx="10" fill="#fff" stroke="#455a64" stroke-width="1.6"/>
+<text x="890.0" y="135.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Dream Person and team</text>
+<text x="890.0" y="153.0" font-size="12" text-anchor="middle" fill="#455a64">slots, approvals, meetups</text>
+<rect x="1080" y="112" width="330" height="56" rx="10" fill="#fff" stroke="#455a64" stroke-width="1.6"/>
+<text x="1245.0" y="135.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Platform team</text>
+<text x="1245.0" y="153.0" font-size="12" text-anchor="middle" fill="#455a64">verification, request pipeline, settings</text>
+<path d="M330,168 L330,240" fill="none" stroke="#9e9e9e" stroke-width="2" marker-end="url(#a-9e9e9e)" stroke-linejoin="round"/>
+<text x="342" y="194" font-size="12.5" font-weight="600" fill="#9e9e9e" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">use the web app</text>
+<rect x="60" y="240" width="320" height="90" rx="10" fill="#fff" stroke="#1e88e5" stroke-width="1.6"/>
+<text x="220.0" y="271.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Pages and features</text>
+<text x="220.0" y="289.0" font-size="12" text-anchor="middle" fill="#455a64">App Router, React 19, TypeScript</text>
+<text x="220.0" y="307.0" font-size="12" text-anchor="middle" fill="#455a64">Tailwind v4, Radix / shadcn UI</text>
+<rect x="420" y="240" width="320" height="90" rx="10" fill="#fff" stroke="#1e88e5" stroke-width="1.6"/>
+<text x="580.0" y="271.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Query and mutation hooks</text>
+<text x="580.0" y="289.0" font-size="12" text-anchor="middle" fill="#455a64">TanStack Query cache</text>
+<text x="580.0" y="307.0" font-size="12" text-anchor="middle" fill="#455a64">optimistic updates, cache reset on sign-out</text>
+<rect x="780" y="240" width="320" height="90" rx="10" fill="#fff" stroke="#1e88e5" stroke-width="1.6"/>
+<text x="940.0" y="271.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Amplify v6 client</text>
+<text x="940.0" y="289.0" font-size="12" text-anchor="middle" fill="#455a64">auth session and tokens</text>
+<text x="940.0" y="307.0" font-size="12" text-anchor="middle" fill="#455a64">GraphQL calls, real-time subscriptions</text>
+<path d="M380,285 L420,285" fill="none" stroke="#37474f" stroke-width="2.2" marker-end="url(#a-37474f)" stroke-linejoin="round"/>
+<path d="M740,285 L780,285" fill="none" stroke="#37474f" stroke-width="2.2" marker-end="url(#a-37474f)" stroke-linejoin="round"/>
+<rect x="60" y="430" width="320" height="90" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="1.6"/>
+<text x="220.0" y="470.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">S3 upload + CloudFront</text>
+<text x="220.0" y="488.0" font-size="12" text-anchor="middle" fill="#455a64">presigned upload, public image reads</text>
+<rect x="420" y="430" width="320" height="90" rx="10" fill="#fce4ec" stroke="#d81b60" stroke-width="1.6"/>
+<text x="580.0" y="461.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Cognito</text>
+<text x="580.0" y="479.0" font-size="12" text-anchor="middle" fill="#455a64">user pool: email sign-in, Google, SMS codes</text>
+<text x="580.0" y="497.0" font-size="12" text-anchor="middle" fill="#455a64">identity pool: guest access</text>
+<rect x="780" y="430" width="320" height="90" rx="10" fill="#ffe0b2" stroke="#e65100" stroke-width="1.6"/>
+<text x="940.0" y="461.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">AppSync GraphQL API</text>
+<text x="940.0" y="479.0" font-size="12" text-anchor="middle" fill="#455a64">single contract for every client</text>
+<text x="940.0" y="497.0" font-size="12" text-anchor="middle" fill="#455a64">auth: signed-in user, guest (IAM), API key</text>
+<rect x="1140" y="430" width="280" height="90" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.6"/>
+<text x="1280.0" y="470.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">REST webhook</text>
+<text x="1280.0" y="488.0" font-size="12" text-anchor="middle" fill="#455a64">API Gateway, payment results only</text>
+<path d="M330,330 L330,430" fill="none" stroke="#37474f" stroke-width="2.2" marker-end="url(#a-37474f)" stroke-linejoin="round"/>
+<text x="342" y="385" font-size="12.5" font-weight="600" fill="#37474f" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">photo upload</text>
+<path d="M840,330 L840,352 L580,352 L580,430" fill="none" stroke="#37474f" stroke-width="2.2" marker-end="url(#a-37474f)" stroke-linejoin="round"/>
+<text x="590" y="346" font-size="12.5" font-weight="600" fill="#37474f" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">sign in, tokens</text>
+<path d="M1000,330 L1000,430" fill="none" stroke="#e65100" stroke-width="3.2" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<text x="1012" y="385" font-size="12.5" font-weight="600" fill="#e65100" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">GraphQL queries and mutations</text>
+<path d="M900,430 L900,330" fill="none" stroke="#e65100" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<text x="888" y="385" font-size="12.5" font-weight="600" fill="#e65100" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">real-time subscription</text>
+<rect x="1490" y="240" width="160" height="90" rx="10" fill="#fff" stroke="#78909c" stroke-width="1.6"/>
+<text x="1570.0" y="271.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">PayHere</text>
+<text x="1570.0" y="289.0" font-size="12" text-anchor="middle" fill="#455a64">hosted checkout</text>
+<text x="1570.0" y="307.0" font-size="12" text-anchor="middle" fill="#455a64">payment gateway</text>
+<path d="M370,240 L370,212 L1610,212 L1610,240" fill="none" stroke="#5e35b1" stroke-width="2.2" marker-end="url(#a-5e35b1)" stroke-linejoin="round"/>
+<text x="1000" y="232" font-size="12.5" font-weight="600" fill="#5e35b1" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">checkout form POST</text>
+<path d="M1610,330 L1610,475 L1420,475" fill="none" stroke="#5e35b1" stroke-width="2.2" marker-end="url(#a-5e35b1)" stroke-linejoin="round"/>
+<text x="1602" y="408" font-size="12.5" font-weight="600" fill="#5e35b1" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke">payment result</text>
+<rect x="50" y="635" width="215" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="157.5" y="657.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Profiles and</text>
+<text x="157.5" y="675.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">organizations</text>
+<text x="157.5" y="693.0" font-size="12" text-anchor="middle" fill="#455a64">users, Dream People,</text>
+<text x="157.5" y="711.0" font-size="12" text-anchor="middle" fill="#455a64">teams and roles</text>
+<rect x="285" y="635" width="215" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="392.5" y="657.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Availability and</text>
+<text x="392.5" y="675.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">meetup requests</text>
+<text x="392.5" y="693.0" font-size="12" text-anchor="middle" fill="#455a64">slots, shortlist,</text>
+<text x="392.5" y="711.0" font-size="12" text-anchor="middle" fill="#455a64">approval</text>
+<rect x="520" y="635" width="215" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="627.5" y="666.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Subscriptions</text>
+<text x="627.5" y="684.0" font-size="12" text-anchor="middle" fill="#455a64">free and premium</text>
+<text x="627.5" y="702.0" font-size="12" text-anchor="middle" fill="#455a64">plans</text>
+<rect x="755" y="635" width="215" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="862.5" y="657.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Verification and</text>
+<text x="862.5" y="675.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">platform admin</text>
+<text x="862.5" y="693.0" font-size="12" text-anchor="middle" fill="#455a64">ID checks, queues,</text>
+<text x="862.5" y="711.0" font-size="12" text-anchor="middle" fill="#455a64">settings</text>
+<rect x="990" y="635" width="215" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="1097.5" y="666.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Notifications</text>
+<text x="1097.5" y="684.0" font-size="12" text-anchor="middle" fill="#455a64">in-app and</text>
+<text x="1097.5" y="702.0" font-size="12" text-anchor="middle" fill="#455a64">email alerts</text>
+<rect x="1225" y="635" width="215" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="1332.5" y="657.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Meetups and</text>
+<text x="1332.5" y="675.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">payments</text>
+<text x="1332.5" y="693.0" font-size="12" text-anchor="middle" fill="#455a64">booking lifecycle,</text>
+<text x="1332.5" y="711.0" font-size="12" text-anchor="middle" fill="#455a64">payment deadlines</text>
+<rect x="50" y="738" width="1390" height="36" rx="10" fill="#fffde7" stroke="#f9a825" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="745.0" y="760.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Cross-cutting: role and permission checks · booking state machines · audit trail · domain events</text>
+<path d="M940,520 L940,612" fill="none" stroke="#e65100" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M157.5,612 L1332.5,612" stroke="#e65100" stroke-width="3.2" fill="none"/>
+<path d="M157.5,612 L157.5,635" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<path d="M392.5,612 L392.5,635" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<path d="M627.5,612 L627.5,635" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<path d="M862.5,612 L862.5,635" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<path d="M1097.5,612 L1097.5,635" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<path d="M1332.5,612 L1332.5,635" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<text x="948" y="604" font-size="12.5" font-weight="600" fill="#e65100" stroke="#fff" stroke-width="4" paint-order="stroke">resolved by field name, one Lambda per domain</text>
+<path d="M1385,520 L1385,635" fill="none" stroke="#5e35b1" stroke-width="2.4" marker-end="url(#a-5e35b1)" stroke-linejoin="round"/>
+<path d="M470,520 L470,553 L157,553 L157,635" fill="none" stroke="#37474f" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-37474f)" stroke-linejoin="round"/>
+<text x="165" y="567" font-size="12.5" font-weight="600" fill="#37474f" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">post-confirmation trigger</text>
+<rect x="60" y="855" width="320" height="90" rx="10" fill="#c8e6c9" stroke="#43a047" stroke-width="1.6"/>
+<text x="220.0" y="895.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">DynamoDB</text>
+<text x="220.0" y="913.0" font-size="12" text-anchor="middle" fill="#455a64">single-table design</text>
+<rect x="420" y="855" width="320" height="90" rx="10" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.6"/>
+<text x="580.0" y="895.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">EventBridge</text>
+<text x="580.0" y="913.0" font-size="12" text-anchor="middle" fill="#455a64">event bus + one-time schedules</text>
+<rect x="780" y="855" width="320" height="90" rx="10" fill="#ffe0b2" stroke="#e65100" stroke-width="1.6"/>
+<text x="940.0" y="886.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Event consumers and jobs</text>
+<text x="940.0" y="904.0" font-size="12" text-anchor="middle" fill="#455a64">notifications, payment deadlines,</text>
+<text x="940.0" y="922.0" font-size="12" text-anchor="middle" fill="#455a64">daily subscription expiry</text>
+<rect x="1140" y="855" width="130" height="90" rx="10" fill="#f8bbd0" stroke="#c2185b" stroke-width="1.6"/>
+<text x="1205.0" y="895.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">SES</text>
+<text x="1205.0" y="913.0" font-size="12" text-anchor="middle" fill="#455a64">email</text>
+<rect x="1290" y="855" width="130" height="90" rx="10" fill="#f8bbd0" stroke="#c2185b" stroke-width="1.6"/>
+<text x="1355.0" y="886.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">CloudWatch</text>
+<text x="1355.0" y="904.0" font-size="12" text-anchor="middle" fill="#455a64">alarms, SNS,</text>
+<text x="1355.0" y="922.0" font-size="12" text-anchor="middle" fill="#455a64">Slack alert</text>
+<path d="M330,785 L330,855" fill="none" stroke="#2e7d32" stroke-width="2.6" marker-end="url(#a-2e7d32)" stroke-linejoin="round"/>
+<text x="342" y="826" font-size="12.5" font-weight="600" fill="#2e7d32" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">read and write</text>
+<path d="M580,785 L580,855" fill="none" stroke="#8e24aa" stroke-width="2.6" marker-end="url(#a-8e24aa)" stroke-linejoin="round"/>
+<text x="592" y="826" font-size="12.5" font-weight="600" fill="#8e24aa" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">domain events, schedules</text>
+<path d="M1205,785 L1205,855" fill="none" stroke="#37474f" stroke-width="2.2" marker-end="url(#a-37474f)" stroke-linejoin="round"/>
+<text x="1215" y="826" font-size="12.5" font-weight="600" fill="#37474f" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">email</text>
+<path d="M740,900 L780,900" fill="none" stroke="#8e24aa" stroke-width="2.6" marker-end="url(#a-8e24aa)" stroke-linejoin="round"/>
+<path d="M940,945 L940,968 L220,968 L220,945" fill="none" stroke="#2e7d32" stroke-width="2.2" marker-end="url(#a-2e7d32)" stroke-linejoin="round"/>
+<text x="580" y="962" font-size="12.5" font-weight="600" fill="#2e7d32" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">save notifications</text>
+<path d="M1060,855 L1060,835 L1455,835 L1455,535 L1060,535 L1060,520" fill="none" stroke="#e65100" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<text x="1463" y="700" font-size="12.5" font-weight="600" fill="#e65100" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">publish notification</text>
+<rect x="30" y="1010" width="1640" height="96" rx="12" fill="#fafafa" stroke="#cfd8dc"/>
+<text x="48" y="1036" font-size="14" font-weight="700" fill="#263238">How to read it</text>
+<path d="M48,1058 L82,1058" stroke="#e65100" stroke-width="3"/>
+<text x="92" y="1062" font-size="12.5" fill="#37474f">GraphQL path: every screen reads and writes through one AppSync API</text>
+<path d="M48,1082 L82,1082" stroke="#5e35b1" stroke-width="3"/>
+<text x="92" y="1086" font-size="12.5" fill="#37474f">Payments: browser form to PayHere, result returns by signed webhook</text>
+<path d="M700,1058 L734,1058" stroke="#e65100" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="744" y="1062" font-size="12.5" fill="#37474f">Real-time path: backend events pushed back to the browser</text>
+<path d="M700,1082 L734,1082" stroke="#2e7d32" stroke-width="3"/>
+<text x="744" y="1086" font-size="12.5" fill="#37474f">Data reads and writes</text>
+<path d="M1160,1058 L1194,1058" stroke="#8e24aa" stroke-width="3"/>
+<text x="1204" y="1062" font-size="12.5" fill="#37474f">Events and scheduled jobs</text>
+</svg>
