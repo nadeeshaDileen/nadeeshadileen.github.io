@@ -207,6 +207,29 @@ export default async function ProjectDetailPage({
             </div>
           </section>
         )}
+        {project.demoVideos && project.demoVideos.length > 0 && (
+          <section aria-labelledby="demo-videos-heading">
+            <h2
+              id="demo-videos-heading"
+              className="text-lg font-bold tracking-tight text-slate-900"
+            >
+              Demo videos
+            </h2>
+            <div className="mt-3">
+              <ImageViewer
+                variant="gallery"
+                items={project.demoVideos.map((video) => ({
+                  src: video.src,
+                  alt: video.alt,
+                  width: video.width,
+                  height: video.height,
+                  title: video.title,
+                  kind: "video" as const,
+                }))}
+              />
+            </div>
+          </section>
+        )}
         {project.architectureDiagrams && project.architectureDiagrams.length > 0 && (
           <section aria-labelledby="architecture-heading">
             <h2

@@ -57,6 +57,14 @@ export interface FeaturedProject {
     width: number;
     height: number;
   }[];
+  /** Demo videos in /public. Titles show only in the popup; alt is for accessibility. */
+  demoVideos?: {
+    title: string;
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  }[];
   /** Pre-rendered diagrams in /public. When set, shown instead of the node diagram. */
   architectureDiagrams?: {
     title: string;
@@ -391,43 +399,129 @@ export const featuredProjects: FeaturedProject[] = [
     organization: "QrioMatrix",
     category: "Company project",
     summary:
-      "Serverless live and VOD video streaming platform with AWS Media Services, Stripe monetization, Axinom DRM, and multi-role access.",
-    architectureTags: ["Media", "API", "Events"],
+      "A live-music streaming and ticketing platform where artists run paid live events and fans buy tickets, watch DRM-protected live and on-demand streams, chat in real time and subscribe to their favourite artists, with artist payouts through Stripe Connect.",
+    screenshot: "/projects/musicbuff-home.webp",
+    architectureTags: ["Media", "API", "Events", "Frontend", "Data"],
     mapPosition: [3.8, 2.0, -7.2],
-    role: "Led the full software development lifecycle (SDLC).",
+    problem:
+      "Independent artists need a way to sell tickets to live performances and get paid, while fans want to watch in good quality, chat with the crowd and keep supporting the artists they follow. Musicbuff combines ticketing, protected streaming, recordings, subscriptions and payouts in one platform.",
+    role: "Led the full software development lifecycle (SDLC): designed the serverless architecture, built the backend, the fan site and the artist console, and set up infrastructure as code and CI/CD.",
     whatIBuilt: [
-      "Architected a serverless video backend with AWS MediaLive, MediaPackage, MediaConvert, and MediaTailor",
-      "Integrated Stripe monetization and Axinom DRM for VOD protection",
-      "Built multi-role access control, event publishing, and payment flows",
-      "Set up feature-branch CI/CD pipelines with GitHub Actions",
+      "Designed the platform as three parts: a serverless AWS backend, a fan-facing Next.js 15 site and an artist and admin console, plus reusable CI/CD workflow templates shared across the repositories",
+      "Built the live streaming pipeline with MediaLive, MediaPackage V2, MediaTailor and CloudFront, with Axinom DRM keys delivered through SPEKE, and resources provisioned automatically ahead of each scheduled event",
+      "Built the on-demand recording flow: live streams are harvested and encrypted for DRM-protected playback after the event",
+      "Built ticket purchase with Stripe embedded checkout, with payments confirmed by signed webhooks that create transactions, purchases and artist wallet balances",
+      "Implemented monthly and yearly artist subscriptions on Stripe, plus a tip jar, with webhook-driven status updates for renewals, failed payments and cancellations",
+      "Integrated Stripe Connect so artists onboard from the admin console, view revenue and receive payouts, including a scheduled weekly payout job",
+      "Implemented the GraphQL API on AppSync with Lambda resolvers on a DynamoDB single-table design, and Cognito sign-up with custom branded emails and phone verification",
+      "Built real-time features: group chat for live events and direct chat with artists over API Gateway WebSocket, and push notifications through SQS FIFO and AppSync subscriptions",
+      "Added discovery with recommendations, global search and weekly trending, and an artist follow system with event reminders sent before each show",
+      "Built both Next.js 15 apps as static exports hosted on S3 and CloudFront, using Redux Toolkit, TanStack Query and Amplify v6, with Cypress end-to-end tests for the fan site",
+      "Provisioned everything with AWS CDK across DEV, SQA, UAT and production environments, with GitHub Actions pipelines promoting changes from feature branches to main, uat and prd",
     ],
-    architecture: {
-      nodes: [
-        { id: "ingest", label: "Live & VOD Ingest", detail: "Event publishing", tag: "Events", column: 0 },
-        { id: "media", label: "AWS Media Services", detail: "MediaLive, MediaPackage, MediaConvert, MediaTailor", tag: "Media", column: 1 },
-        { id: "drm", label: "Axinom DRM", detail: "VOD protection", tag: "Media", column: 2 },
-        { id: "access", label: "Access & Payments", detail: "Multi-role + Stripe", tag: "API", column: 2 },
-      ],
-      edges: [
-        { from: "ingest", to: "media" },
-        { from: "media", to: "drm" },
-        { from: "ingest", to: "access" },
-      ],
-    },
+    gallery: [
+      {
+        src: "/projects/musicbuff-home.webp",
+        alt: "Musicbuff fan site home page showing a live event banner with ticket price and viewer count",
+        caption: "Home page: live event spotlight with ticket price and live viewer count",
+        width: 1023,
+        height: 497,
+      },
+      {
+        src: "/projects/musicbuff-channels.webp",
+        alt: "Musicbuff recommended channels grid showing live and upcoming artist streams",
+        caption: "Discovery: recommended channels grid driven by the recommendation and search API",
+        width: 1023,
+        height: 502,
+      },
+      {
+        src: "/projects/musicbuff-live-watch.webp",
+        alt: "Musicbuff live watch page with the stream player and real-time stage chat",
+        caption: "Live watch page: DRM-protected stream with real-time group chat alongside",
+        width: 1024,
+        height: 459,
+      },
+      {
+        src: "/projects/musicbuff-genre.webp",
+        alt: "Musicbuff genre listing page showing ticketed events with prices and watch buttons",
+        caption: "Genre page: ticketed events with per-event pricing",
+        width: 1024,
+        height: 501,
+      },
+    ],
+    demoVideos: [
+      {
+        title: "Fan site walkthrough",
+        src: "/projects/musicbuff-fan-walkthrough.mp4",
+        alt: "Video walkthrough of the Musicbuff fan site",
+        width: 1000,
+        height: 562,
+      },
+      {
+        title: "Artist console",
+        src: "/projects/musicbuff-artist-console.mp4",
+        alt: "Video demo of the Musicbuff artist console",
+        width: 1000,
+        height: 562,
+      },
+    ],
+    architectureDiagrams: [
+      {
+        title: "Full application architecture",
+        svg: "/projects/musicbuff-architecture.svg",
+        png: "/projects/musicbuff-architecture.png",
+        alt: "Musicbuff layered architecture: fans and artists use a Next.js fan site and an artist console, which call an AppSync GraphQL API and a WebSocket chat API, backed by Lambda functions, a DynamoDB single table, Stripe payments and Connect payouts, and a live and on-demand media pipeline.",
+        width: 1700,
+        height: 1130,
+      },
+      {
+        title: "AWS infrastructure",
+        svg: "/projects/musicbuff-aws.svg",
+        png: "/projects/musicbuff-aws.png",
+        alt: "Musicbuff serverless architecture on AWS: static Next.js sites on S3 and CloudFront, AppSync and API Gateway HTTP and WebSocket APIs, Lambda functions, DynamoDB, Cognito, SQS FIFO and EventBridge for events, MediaLive, MediaPackage V2, MediaTailor and CloudFront for streaming with Axinom DRM, Stripe webhooks, and AWS CDK with GitHub Actions for delivery.",
+        width: 3400,
+        height: 1869,
+      },
+    ],
     keyDecisions: [
-      "Built the streaming pipeline on serverless AWS Media Services (MediaLive, MediaPackage, MediaConvert, MediaTailor)",
-      "Combined Axinom DRM for VOD with Stripe monetization and multi-role access flows",
-      "Automated feature-branch CI/CD with GitHub Actions",
+      "Serverless end to end on AWS with CDK, so each environment is one stack that can be created and torn down on demand, and the platform scales with ticket sales and audience size",
+      "Live video on managed AWS Media Services with DRM: MediaLive and MediaPackage V2 for ingest and packaging, MediaTailor for ad insertion and Axinom keys over SPEKE, so paid streams cannot be freely copied",
+      "Streaming resources are created shortly before each event by a scheduled job and cleaned up afterwards, so media services are only running when an event needs them",
+      "One AppSync GraphQL API for both apps, with Lambda resolvers grouped by domain and a DynamoDB single table for fast reads at low cost",
+      "Payments confirmed only by signed Stripe webhooks, so a purchase or subscription is never trusted from the browser alone",
+      "Stripe Connect for artist payouts, with per-event wallets and a scheduled weekly job for subscription revenue",
+      "Notifications and chat built on queues: SQS FIFO fan-out for notifications and SNS with SQS FIFO for chat, so delivery stays ordered and bursts are absorbed",
+      "Static-export Next.js apps on S3 and CloudFront, giving fast page loads and low hosting cost, with Amplify v6 handling auth and GraphQL calls",
+      "Reusable GitHub Actions workflow templates shared by every repository, with ephemeral per-branch stacks for checks and branch-based promotion from feature to main, uat and prd",
     ],
     stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Radix UI",
+      "Redux Toolkit",
+      "TanStack Query",
+      "AWS Amplify",
+      "AWS AppSync",
+      "GraphQL",
+      "AWS Lambda",
+      "DynamoDB",
+      "Amazon Cognito",
       "AWS MediaLive",
-      "AWS MediaPackage",
-      "AWS MediaConvert",
+      "AWS MediaPackage V2",
       "AWS MediaTailor",
+      "Amazon CloudFront",
+      "Amazon S3",
       "Axinom DRM",
       "Stripe",
-      "GitHub Actions",
+      "Stripe Connect",
+      "EventBridge",
+      "SQS FIFO",
+      "API Gateway",
+      "Cypress",
       "AWS CDK",
+      "GitHub Actions",
     ],
   },
   {

@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { ChevronLeft, ChevronRight, Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { ChevronLeft, ChevronRight, Maximize2, Play, X, ZoomIn, ZoomOut } from "lucide-react";
 
 export interface ViewerItem {
   src: string;
@@ -19,6 +19,8 @@ export interface ViewerItem {
   title?: string;
   /** Caption shown under the thumbnail and in the popup */
   caption?: string;
+  /** "video" renders an HTML5 video with native controls. Defaults to "image". */
+  kind?: "image" | "video";
 }
 
 type Variant = "diagram" | "gallery" | "single";
@@ -36,6 +38,7 @@ export function ImageViewer({ items, variant }: { items: ViewerItem[]; variant: 
   const isOpen = index !== null;
   const zoom = ZOOM_STEPS[zoomIndex];
   const current = index !== null ? items[index] : null;
+  const isVideo = current?.kind === "video";
 
   const open = useCallback((i: number) => {
     setZoomIndex(0);
@@ -75,15 +78,21 @@ export function ImageViewer({ items, variant }: { items: ViewerItem[]; variant: 
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight" && items.length > 1) go(1);
-      else if (e.key === "ArrowLeft" && items.length > 1) go(-1);
+      const videoOpen = items[index ?? 0]?.kind === "video";
+      if (e.key === "ArrowRight" && items.length > 1) {
+        e.preventDefault(); // keep a focused video from also seeking
+        go(1);
+      } else if (e.key === "ArrowLeft" && items.length > 1) {
+        e.preventDefault();
+        go(-1);
+      } else if (videoOpen) return;
       else if (e.key === "+" || e.key === "=") zoomBy(1);
       else if (e.key === "-") zoomBy(-1);
       else if (e.key === "0") setZoomIndex(0);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen, items.length, go, zoomBy]);
+  }, [isOpen, index, items, go, zoomBy]);
 
   // Keep the zoomed image centred when the zoom level changes.
   useEffect(() => {
@@ -127,16 +136,36 @@ export function ImageViewer({ items, variant }: { items: ViewerItem[]; variant: 
               <button
                 type="button"
                 onClick={() => open(i)}
-                aria-label={`Enlarge: ${item.caption ?? item.alt}`}
+                aria-label={`${item.kind === "video" ? "Play" : "Enlarge"}: ${item.title ?? item.caption ?? item.alt}`}
                 className="group relative block w-full cursor-zoom-in"
               >
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  width={item.width}
-                  height={item.height}
-                  className="h-auto w-full"
-                />
+                {item.kind === "video" ? (
+                  <>
+                    <video
+                      src={`${item.src}#t=0.1`}
+                      preload="metadata"
+                      muted
+                      playsInline
+                      aria-label={item.alt}
+                      width={item.width}
+                      height={item.height}
+                      className="pointer-events-none h-auto w-full bg-slate-900"
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center bg-slate-900/20 transition group-hover:bg-slate-900/10">
+                      <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-white/90 text-emerald-800 shadow-md">
+                        <Play className="h-6 w-6 translate-x-0.5 fill-current" aria-hidden="true" />
+                      </span>
+                    </span>
+                  </>
+                ) : (
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    className="h-auto w-full"
+                  />
+                )}
                 <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-700 opacity-90 shadow-sm backdrop-blur-sm transition group-hover:text-emerald-800">
                   <Maximize2 className="h-4 w-4" aria-hidden="true" />
                 </span>
@@ -208,6 +237,8 @@ export function ImageViewer({ items, variant }: { items: ViewerItem[]; variant: 
                 )}
               </div>
               <div className="flex items-center gap-1">
+                {!isVideo && (
+                  <>
                 <button
                   type="button"
                   className={iconButton}
@@ -231,6 +262,8 @@ export function ImageViewer({ items, variant }: { items: ViewerItem[]; variant: 
                 >
                   <ZoomIn className="h-5 w-5" aria-hidden="true" />
                 </button>
+                  </>
+                )}
                 <button
                   type="button"
                   className={`${iconButton} ml-2 bg-white/10`}
@@ -250,16 +283,36 @@ export function ImageViewer({ items, variant }: { items: ViewerItem[]; variant: 
                 onPointerMove={onPointerMove}
                 onPointerUp={endDrag}
                 onPointerCancel={endDrag}
-                onDoubleClick={() => setZoomIndex((z) => (z === 0 ? 2 : 0))}
+                onDoubleClick={() => {
+                  if (!isVideo) setZoomIndex((z) => (z === 0 ? 2 : 0));
+                }}
                 onClick={(e) => {
                   if (e.target === e.currentTarget && zoom === 1) close();
                 }}
                 className={`h-full overflow-auto px-3 pb-3 sm:px-5 sm:pb-5 ${
-                  zoom > 1 ? (dragging ? "cursor-grabbing" : "cursor-grab") : "cursor-zoom-in"
+                  isVideo
+                    ? ""
+                    : zoom > 1
+                      ? dragging
+                        ? "cursor-grabbing"
+                        : "cursor-grab"
+                      : "cursor-zoom-in"
                 }`}
               >
                 <div className="flex min-h-full items-center justify-center">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {isVideo ? (
+                    <video
+                      key={current.src}
+                      src={current.src}
+                      controls
+                      playsInline
+                      preload="metadata"
+                      aria-label={current.alt}
+                      style={{ maxWidth: "100%", maxHeight: "calc(100dvh - 9rem)", width: "auto", height: "auto" }}
+                      className="rounded-lg bg-black shadow-2xl"
+                    />
+                  ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={current.src}
                     alt={current.alt}
@@ -271,6 +324,7 @@ export function ImageViewer({ items, variant }: { items: ViewerItem[]; variant: 
                     }
                     className="select-none rounded-lg bg-white shadow-2xl"
                   />
+                  )}
                 </div>
               </div>
 
@@ -279,7 +333,7 @@ export function ImageViewer({ items, variant }: { items: ViewerItem[]; variant: 
                   <button
                     type="button"
                     onClick={() => go(-1)}
-                    aria-label="Previous image"
+                    aria-label="Previous item"
                     className="absolute left-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/70 text-white shadow-lg transition hover:bg-slate-900 focus-visible:outline-2 focus-visible:outline-white sm:left-4"
                   >
                     <ChevronLeft className="h-6 w-6" aria-hidden="true" />
@@ -287,7 +341,7 @@ export function ImageViewer({ items, variant }: { items: ViewerItem[]; variant: 
                   <button
                     type="button"
                     onClick={() => go(1)}
-                    aria-label="Next image"
+                    aria-label="Next item"
                     className="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-slate-900/70 text-white shadow-lg transition hover:bg-slate-900 focus-visible:outline-2 focus-visible:outline-white sm:right-4"
                   >
                     <ChevronRight className="h-6 w-6" aria-hidden="true" />
