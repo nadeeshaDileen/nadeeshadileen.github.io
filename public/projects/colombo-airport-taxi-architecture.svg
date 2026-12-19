@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1130" viewBox="0 0 1700 1130" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a-37474f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker><marker id="a-e65100" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e65100"/></marker><marker id="a-5e35b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="a-2e7d32" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="a-8e24aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8e24aa"/></marker><marker id="a-9e9e9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9e9e9e"/></marker></defs>
+<rect width="1700" height="1130" fill="#fff"/>
+<text x="850.0" y="38" font-size="28" font-weight="700" text-anchor="middle" fill="#212121">Colombo Airport Taxi: full application architecture</text>
+<text x="850.0" y="60" font-size="14" text-anchor="middle" fill="#607d8b">Customer website, admin panel and serverless backend on AWS</text>
+<rect x="30" y="80" width="1410" height="100" rx="14" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.6"/>
+<text x="48" y="106" font-size="16" font-weight="700" fill="#263238">1  People</text>
+<rect x="30" y="200" width="1410" height="160" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.6"/>
+<text x="48" y="226" font-size="16" font-weight="700" fill="#263238">2  Frontend: two Next.js apps</text>
+<rect x="30" y="390" width="1410" height="150" rx="14" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.6"/>
+<text x="48" y="416" font-size="16" font-weight="700" fill="#263238">3  Integration layer</text>
+<rect x="30" y="570" width="1410" height="215" rx="14" fill="#fff8e1" stroke="#f9a825" stroke-width="1.6"/>
+<text x="48" y="596" font-size="16" font-weight="700" fill="#263238">4  Backend: serverless</text>
+<rect x="30" y="815" width="1410" height="170" rx="14" fill="#e8f5e9" stroke="#43a047" stroke-width="1.6"/>
+<text x="48" y="841" font-size="16" font-weight="700" fill="#263238">5  Data and async</text>
+<rect x="1470" y="200" width="200" height="340" rx="14" fill="#eceff1" stroke="#78909c" stroke-width="1.6"/>
+<text x="1488" y="226" font-size="16" font-weight="700" fill="#263238">External</text>
+<rect x="60" y="112" width="300" height="56" rx="10" fill="#fff" stroke="#455a64" stroke-width="1.6"/>
+<text x="210.0" y="135.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Visitor</text>
+<text x="210.0" y="153.0" font-size="12" text-anchor="middle" fill="#455a64">blog, route pages, vehicle search</text>
+<rect x="400" y="112" width="300" height="56" rx="10" fill="#fff" stroke="#455a64" stroke-width="1.6"/>
+<text x="550.0" y="135.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Passenger</text>
+<text x="550.0" y="153.0" font-size="12" text-anchor="middle" fill="#455a64">quote, book, pay, receipts</text>
+<rect x="740" y="112" width="330" height="56" rx="10" fill="#fff" stroke="#455a64" stroke-width="1.6"/>
+<text x="905.0" y="135.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Admin and Super Admin</text>
+<text x="905.0" y="153.0" font-size="12" text-anchor="middle" fill="#455a64">vehicles, pricing, trips, users</text>
+<path d="M330,168 L330,240" fill="none" stroke="#9e9e9e" stroke-width="2" marker-end="url(#a-9e9e9e)" stroke-linejoin="round"/>
+<text x="342" y="194" font-size="12.5" font-weight="600" fill="#9e9e9e" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">book online</text>
+<path d="M1000,168 L1000,240" fill="none" stroke="#9e9e9e" stroke-width="2" marker-end="url(#a-9e9e9e)" stroke-linejoin="round"/>
+<text x="1012" y="194" font-size="12.5" font-weight="600" fill="#9e9e9e" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">manage the business</text>
+<rect x="60" y="240" width="320" height="90" rx="10" fill="#fff" stroke="#1e88e5" stroke-width="1.6"/>
+<text x="220.0" y="271.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Customer website</text>
+<text x="220.0" y="289.0" font-size="12" text-anchor="middle" fill="#455a64">Next.js 16, React 19, Tailwind 4</text>
+<text x="220.0" y="307.0" font-size="12" text-anchor="middle" fill="#455a64">booking flow, SEO pages, PDF receipts</text>
+<rect x="420" y="240" width="320" height="90" rx="10" fill="#fff" stroke="#1e88e5" stroke-width="1.6"/>
+<text x="580.0" y="271.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Amplify v6 client</text>
+<text x="580.0" y="289.0" font-size="12" text-anchor="middle" fill="#455a64">auth session and tokens</text>
+<text x="580.0" y="307.0" font-size="12" text-anchor="middle" fill="#455a64">GraphQL calls, TanStack Query cache</text>
+<rect x="780" y="240" width="320" height="90" rx="10" fill="#fff" stroke="#1e88e5" stroke-width="1.6"/>
+<text x="940.0" y="271.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Admin panel</text>
+<text x="940.0" y="289.0" font-size="12" text-anchor="middle" fill="#455a64">Next.js 15, React 18, Recharts</text>
+<text x="940.0" y="307.0" font-size="12" text-anchor="middle" fill="#455a64">dashboard, geo pricing, trips, vehicles</text>
+<path d="M380,285 L420,285" fill="none" stroke="#37474f" stroke-width="2.2" marker-end="url(#a-37474f)" stroke-linejoin="round"/>
+<path d="M780,285 L740,285" fill="none" stroke="#37474f" stroke-width="2.2" marker-end="url(#a-37474f)" stroke-linejoin="round"/>
+<rect x="60" y="430" width="320" height="90" rx="10" fill="#fce4ec" stroke="#d81b60" stroke-width="1.6"/>
+<text x="220.0" y="461.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Cognito</text>
+<text x="220.0" y="479.0" font-size="12" text-anchor="middle" fill="#455a64">user pool: email and Google sign-in</text>
+<text x="220.0" y="497.0" font-size="12" text-anchor="middle" fill="#455a64">roles: user, admin, super admin</text>
+<rect x="420" y="430" width="320" height="90" rx="10" fill="#ffe0b2" stroke="#e65100" stroke-width="1.6"/>
+<text x="580.0" y="461.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">AppSync GraphQL API</text>
+<text x="580.0" y="479.0" font-size="12" text-anchor="middle" fill="#455a64">one typed contract for both apps</text>
+<text x="580.0" y="497.0" font-size="12" text-anchor="middle" fill="#455a64">auth: signed-in user or API key</text>
+<rect x="780" y="430" width="320" height="90" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="1.6"/>
+<text x="940.0" y="470.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">S3 image upload</text>
+<text x="940.0" y="488.0" font-size="12" text-anchor="middle" fill="#455a64">pre-signed URL, direct from the browser</text>
+<rect x="1140" y="430" width="280" height="90" rx="10" fill="#ede7f6" stroke="#5e35b1" stroke-width="1.6"/>
+<text x="1280.0" y="470.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">REST webhook</text>
+<text x="1280.0" y="488.0" font-size="12" text-anchor="middle" fill="#455a64">API Gateway, payment results only</text>
+<path d="M500,330 L500,352 L220,352 L220,430" fill="none" stroke="#37474f" stroke-width="2.2" marker-end="url(#a-37474f)" stroke-linejoin="round"/>
+<text x="232" y="346" font-size="12.5" font-weight="600" fill="#37474f" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">sign in, tokens</text>
+<path d="M580,330 L580,430" fill="none" stroke="#e65100" stroke-width="3.2" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<text x="592" y="385" font-size="12.5" font-weight="600" fill="#e65100" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">GraphQL queries and mutations</text>
+<path d="M940,330 L940,430" fill="none" stroke="#37474f" stroke-width="2.2" marker-end="url(#a-37474f)" stroke-linejoin="round"/>
+<text x="952" y="385" font-size="12.5" font-weight="600" fill="#37474f" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">vehicle photos</text>
+<rect x="1490" y="240" width="160" height="90" rx="10" fill="#fff" stroke="#78909c" stroke-width="1.6"/>
+<text x="1570.0" y="271.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Google Maps</text>
+<text x="1570.0" y="289.0" font-size="12" text-anchor="middle" fill="#455a64">address search,</text>
+<text x="1570.0" y="307.0" font-size="12" text-anchor="middle" fill="#455a64">maps, area drawing</text>
+<rect x="1490" y="385" width="160" height="90" rx="10" fill="#fff" stroke="#78909c" stroke-width="1.6"/>
+<text x="1570.0" y="416.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Stripe and PayPal</text>
+<text x="1570.0" y="434.0" font-size="12" text-anchor="middle" fill="#455a64">card and PayPal</text>
+<text x="1570.0" y="452.0" font-size="12" text-anchor="middle" fill="#455a64">checkout</text>
+<path d="M370,240 L370,212 L1660,212 L1660,430 L1650,430" fill="none" stroke="#5e35b1" stroke-width="2.2" marker-end="url(#a-5e35b1)" stroke-linejoin="round"/>
+<text x="640" y="232" font-size="12.5" font-weight="600" fill="#5e35b1" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">checkout form</text>
+<path d="M1560,475 L1560,485 L1420,485" fill="none" stroke="#5e35b1" stroke-width="2.2" marker-end="url(#a-5e35b1)" stroke-linejoin="round"/>
+<text x="1490" y="505" font-size="12.5" font-weight="600" fill="#5e35b1" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">payment result</text>
+<rect x="50" y="635" width="215" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="157.5" y="666.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Users and roles</text>
+<text x="157.5" y="684.0" font-size="12" text-anchor="middle" fill="#455a64">accounts, admin</text>
+<text x="157.5" y="702.0" font-size="12" text-anchor="middle" fill="#455a64">role management</text>
+<rect x="285" y="635" width="215" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="392.5" y="657.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Vehicles</text>
+<text x="392.5" y="675.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">and images</text>
+<text x="392.5" y="693.0" font-size="12" text-anchor="middle" fill="#455a64">fleet, photos,</text>
+<text x="392.5" y="711.0" font-size="12" text-anchor="middle" fill="#455a64">capacity</text>
+<rect x="520" y="635" width="215" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="627.5" y="657.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Geo areas</text>
+<text x="627.5" y="675.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">and pricing</text>
+<text x="627.5" y="693.0" font-size="12" text-anchor="middle" fill="#455a64">map areas, price rules,</text>
+<text x="627.5" y="711.0" font-size="12" text-anchor="middle" fill="#455a64">hourly packages</text>
+<rect x="755" y="635" width="215" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="862.5" y="657.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Trips</text>
+<text x="862.5" y="675.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">and bookings</text>
+<text x="862.5" y="693.0" font-size="12" text-anchor="middle" fill="#455a64">quotes, one-way,</text>
+<text x="862.5" y="711.0" font-size="12" text-anchor="middle" fill="#455a64">return, hourly</text>
+<rect x="990" y="635" width="215" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="1097.5" y="657.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Settings</text>
+<text x="1097.5" y="675.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">and reviews</text>
+<text x="1097.5" y="693.0" font-size="12" text-anchor="middle" fill="#455a64">platform settings,</text>
+<text x="1097.5" y="711.0" font-size="12" text-anchor="middle" fill="#455a64">cached Google reviews</text>
+<rect x="1225" y="635" width="215" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="1332.5" y="666.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Payments</text>
+<text x="1332.5" y="684.0" font-size="12" text-anchor="middle" fill="#455a64">payment intents,</text>
+<text x="1332.5" y="702.0" font-size="12" text-anchor="middle" fill="#455a64">webhook handling</text>
+<rect x="50" y="738" width="1390" height="36" rx="10" fill="#fffde7" stroke="#f9a825" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="745.0" y="760.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Cross-cutting: role-based access · four environments (DEV, SQA, UAT, PRD) · structured logging</text>
+<path d="M580,520 L580,612" fill="none" stroke="#e65100" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M157.5,612 L1332.5,612" stroke="#e65100" stroke-width="3.2" fill="none"/>
+<path d="M157.5,612 L157.5,635" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<path d="M392.5,612 L392.5,635" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<path d="M627.5,612 L627.5,635" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<path d="M862.5,612 L862.5,635" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<path d="M1097.5,612 L1097.5,635" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<path d="M1332.5,612 L1332.5,635" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<text x="600" y="604" font-size="12.5" font-weight="600" fill="#e65100" stroke="#fff" stroke-width="4" paint-order="stroke">one Lambda function group per domain</text>
+<path d="M1385,520 L1385,635" fill="none" stroke="#5e35b1" stroke-width="2.4" marker-end="url(#a-5e35b1)" stroke-linejoin="round"/>
+<path d="M220,520 L220,553 L157,553 L157,635" fill="none" stroke="#37474f" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#a-37474f)" stroke-linejoin="round"/>
+<text x="235" y="548" font-size="12.5" font-weight="600" fill="#37474f" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">sign-up triggers</text>
+<rect x="60" y="855" width="320" height="90" rx="10" fill="#c8e6c9" stroke="#43a047" stroke-width="1.6"/>
+<text x="220.0" y="886.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">DynamoDB main table</text>
+<text x="220.0" y="904.0" font-size="12" text-anchor="middle" fill="#455a64">single-table design,</text>
+<text x="220.0" y="922.0" font-size="12" text-anchor="middle" fill="#455a64">5 secondary indexes</text>
+<rect x="420" y="855" width="320" height="90" rx="10" fill="#ffe0b2" stroke="#e65100" stroke-width="1.6"/>
+<text x="580.0" y="895.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Stream consumers</text>
+<text x="580.0" y="913.0" font-size="12" text-anchor="middle" fill="#455a64">booking emails, running totals</text>
+<rect x="780" y="855" width="320" height="90" rx="10" fill="#c8e6c9" stroke="#43a047" stroke-width="1.6"/>
+<text x="940.0" y="886.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Aggregation table</text>
+<text x="940.0" y="904.0" font-size="12" text-anchor="middle" fill="#455a64">dashboard totals by day,</text>
+<text x="940.0" y="922.0" font-size="12" text-anchor="middle" fill="#455a64">driver and vehicle</text>
+<rect x="1140" y="855" width="130" height="90" rx="10" fill="#f8bbd0" stroke="#c2185b" stroke-width="1.6"/>
+<text x="1205.0" y="895.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">SES</text>
+<text x="1205.0" y="913.0" font-size="12" text-anchor="middle" fill="#455a64">email</text>
+<rect x="1290" y="855" width="130" height="90" rx="10" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.6"/>
+<text x="1355.0" y="886.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">EventBridge</text>
+<text x="1355.0" y="904.0" font-size="12" text-anchor="middle" fill="#455a64">daily reviews</text>
+<text x="1355.0" y="922.0" font-size="12" text-anchor="middle" fill="#455a64">refresh</text>
+<path d="M330,785 L330,855" fill="none" stroke="#2e7d32" stroke-width="2.6" marker-end="url(#a-2e7d32)" stroke-linejoin="round"/>
+<text x="342" y="826" font-size="12.5" font-weight="600" fill="#2e7d32" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">read and write</text>
+<path d="M380,900 L420,900" fill="none" stroke="#8e24aa" stroke-width="2.6" marker-end="url(#a-8e24aa)" stroke-linejoin="round"/>
+<text x="400" y="893" font-size="11.5" font-weight="600" fill="#8e24aa" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">stream</text>
+<path d="M740,900 L780,900" fill="none" stroke="#2e7d32" stroke-width="2.6" marker-end="url(#a-2e7d32)" stroke-linejoin="round"/>
+<path d="M580,945 L580,968 L1205,968 L1205,945" fill="none" stroke="#37474f" stroke-width="2.2" marker-end="url(#a-37474f)" stroke-linejoin="round"/>
+<text x="890" y="962" font-size="12.5" font-weight="600" fill="#37474f" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">booking emails</text>
+<rect x="30" y="1010" width="1640" height="96" rx="12" fill="#fafafa" stroke="#cfd8dc"/>
+<text x="48" y="1036" font-size="14" font-weight="700" fill="#263238">How to read it</text>
+<path d="M48,1058 L82,1058" stroke="#e65100" stroke-width="3"/>
+<text x="92" y="1062" font-size="12.5" fill="#37474f">GraphQL path: both apps read and write through one AppSync API</text>
+<path d="M48,1082 L82,1082" stroke="#5e35b1" stroke-width="3"/>
+<text x="92" y="1086" font-size="12.5" fill="#37474f">Payments: browser checkout, result returns by signed webhook</text>
+<path d="M700,1058 L734,1058" stroke="#8e24aa" stroke-width="3"/>
+<text x="744" y="1062" font-size="12.5" fill="#37474f">Change stream and scheduled jobs</text>
+<path d="M700,1082 L734,1082" stroke="#2e7d32" stroke-width="3"/>
+<text x="744" y="1086" font-size="12.5" fill="#37474f">Data reads and writes</text>
+</svg>

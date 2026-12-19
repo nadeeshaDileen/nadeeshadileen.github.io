@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -8,6 +7,7 @@ import {
   getProjectScreenshot,
   profile,
 } from "@/lib/content";
+import { ImageViewer } from "@/components/projects/ImageViewer";
 import { ArchitectureDiagram } from "@/components/projects/ArchitectureDiagram";
 import { TagList } from "@/components/common/TagList";
 
@@ -71,6 +71,11 @@ export default async function ProjectDetailPage({
               {tag}
             </span>
           ))}
+          {project.category && (
+            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-semibold text-slate-700">
+              {project.category}
+            </span>
+          )}
           {project.organization && (
             <span className="text-xs font-medium text-slate-500">
               · {project.organization}
@@ -113,15 +118,20 @@ export default async function ProjectDetailPage({
       </header>
 
       {screenshot && (
-        <figure className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white">
-          <Image
-            src={screenshot}
-            alt={`${project.title} screenshot`}
-            width={1600}
-            height={900}
-            className="w-full object-cover"
+        <div className="mt-8">
+          <ImageViewer
+            variant="single"
+            items={[
+              {
+                src: screenshot,
+                alt: `${project.title} screenshot`,
+                width: 1600,
+                height: 768,
+                title: project.title,
+              },
+            ]}
           />
-        </figure>
+        </div>
       )}
 
       <div className="mt-10 space-y-10">
@@ -139,6 +149,21 @@ export default async function ProjectDetailPage({
           </section>
         )}
 
+        {project.results && project.results.length > 0 && (
+          <section aria-labelledby="results-heading">
+            <h2
+              id="results-heading"
+              className="text-lg font-bold tracking-tight text-slate-900"
+            >
+              Results
+            </h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700 sm:text-base">
+              {project.results.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )}
         {project.role && (
           <section aria-labelledby="role-heading">
             <h2
@@ -177,31 +202,8 @@ export default async function ProjectDetailPage({
             >
               Product screens
             </h2>
-            <div className="mt-3 grid gap-5 sm:grid-cols-2">
-              {project.gallery.map((shot) => (
-                <figure
-                  key={shot.src}
-                  className="overflow-hidden rounded-2xl border border-slate-200 bg-white"
-                >
-                  <a
-                    href={shot.src}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open full-size screenshot: ${shot.caption}`}
-                  >
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      width={shot.width}
-                      height={shot.height}
-                      className="h-auto w-full"
-                    />
-                  </a>
-                  <figcaption className="border-t border-slate-200 px-4 py-2.5 text-xs leading-relaxed text-slate-600">
-                    {shot.caption}
-                  </figcaption>
-                </figure>
-              ))}
+            <div className="mt-3">
+              <ImageViewer variant="gallery" items={project.gallery} />
             </div>
           </section>
         )}
@@ -213,33 +215,17 @@ export default async function ProjectDetailPage({
             >
               Architecture
             </h2>
-            <div className="mt-3 space-y-8">
-              {project.architectureDiagrams.map((diagram) => (
-                <div key={diagram.svg}>
-                  <h3 className="text-sm font-semibold text-slate-700">{diagram.title}</h3>
-                  <figure className="mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                    <a
-                      href={diagram.png}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block overflow-x-auto"
-                      aria-label={`Open the full-size ${diagram.title} diagram in a new tab`}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={diagram.svg}
-                        alt={diagram.alt}
-                        width={diagram.width}
-                        height={diagram.height}
-                        className="h-auto w-full min-w-[720px]"
-                      />
-                    </a>
-                    <figcaption className="border-t border-slate-200 px-4 py-2.5 text-xs text-slate-600">
-                      Select the diagram to open it full size. On small screens, scroll sideways.
-                    </figcaption>
-                  </figure>
-                </div>
-              ))}
+            <div className="mt-3">
+              <ImageViewer
+                variant="diagram"
+                items={project.architectureDiagrams.map((diagram) => ({
+                  src: diagram.svg,
+                  alt: diagram.alt,
+                  width: diagram.width,
+                  height: diagram.height,
+                  title: diagram.title,
+                }))}
+              />
             </div>
           </section>
         )}

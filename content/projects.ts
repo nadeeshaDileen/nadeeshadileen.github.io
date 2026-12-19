@@ -32,6 +32,8 @@ export interface FeaturedProject {
   slug: string;
   title: string;
   organization?: string;
+  /** e.g. "Company project", "Client project", "Product" */
+  category?: string;
   /** e.g. "Live", "Waitlist open" */
   status?: string;
   /** External links such as the live site or product page */
@@ -43,6 +45,8 @@ export interface FeaturedProject {
   /** Position in the 3D Anuradhapura architecture map (x, y, z in world units) */
   mapPosition: [number, number, number];
   problem?: string;
+  /** Verified outcomes only. Leave empty if there are no real numbers. */
+  results?: string[];
   role: string;
   whatIBuilt: string[];
   /** Extra product screenshots shown in a gallery on the project page. */
@@ -81,6 +85,7 @@ export const featuredProjects: FeaturedProject[] = [
     slug: "dreammeets",
     title: "DreamMeets",
     organization: "QrioMatrix",
+    category: "Company project",
     status: "Live · waitlist open",
     links: [
       { label: "Visit DreamMeets", href: "https://dreameets.com/" },
@@ -197,9 +202,134 @@ export const featuredProjects: FeaturedProject[] = [
     ],
   },
   {
+    slug: "colombo-airport-taxi",
+    title: "Colombo Airport Taxi booking platform",
+    organization: "Falcky",
+    category: "Client project",
+    status: "Live",
+    links: [{ label: "Visit colomboairporttaxi.com", href: "https://colomboairporttaxi.com" }],
+    summary:
+      "An online booking platform for an airport transfer business in Sri Lanka: customers get a fixed quote, book and pay on the website, and staff run vehicles, pricing, trips and reports from an admin panel.",
+    architectureTags: ["Frontend", "API", "Data", "Events"],
+    mapPosition: [0.5, 1.6, -6.0],
+    problem:
+      "Airport transfers need a price known before the trip, a vehicle that fits the passengers and luggage, and a simple way to pay online. The business also needed to stop managing bookings by hand and to be found by travellers searching for airport routes.",
+    results: [
+      "32 confirmed and paid bookings processed through the platform since July 2026",
+      "5 vehicles managed through the admin panel, each with its own price rules",
+    ],
+    role: "Sole engineer. Designed and built the customer website, the admin panel, the serverless backend and the infrastructure, and delivered the project for the client end to end.",
+    whatIBuilt: [
+      "Built a serverless AWS backend with a GraphQL API, Cognito authentication and one group of Lambda functions per domain, all defined in AWS CDK",
+      "Designed a DynamoDB single-table model with five secondary indexes, plus a second table of running totals kept up to date from the table's change stream",
+      "Built the pricing engine: admins draw areas on a map and set per-vehicle prices for each area-to-area route, and the quote search filters vehicles by passengers, luggage and distance",
+      "Built the booking flow on a Next.js 16 website with address search, a route map, one-way, return and hourly trips, online payment and PDF receipts",
+      "Integrated Stripe payment intents with a signed webhook that updates payment and trip status, and added PayPal checkout on the website",
+      "Sent booking emails to passengers and staff from the table's change stream through SES",
+      "Built the admin panel in Next.js with dashboard charts, user and role management, vehicle photo upload, map-based area drawing, and trip list and calendar views",
+      "Published airport-to-destination, route and blog pages with a sitemap for search traffic, and showed Google reviews on the home page, refreshed daily by a scheduled job",
+      "Set up four environments (DEV, SQA, UAT and PRD) with deploy scripts, per-environment secrets sync, and Google sign-in through Cognito",
+    ],
+    gallery: [
+      {
+        src: "/projects/colombo-airport-taxi-booking.webp",
+        alt: "Colombo Airport Taxi booking screen with a four-step progress bar, trip type tabs, pickup and drop-off, a route map with distance and estimated duration, and vehicle cards with one-way and return prices",
+        caption: "Booking: route map with distance and duration, then vehicles filtered for the trip with one-way and return prices",
+        width: 1440,
+        height: 1490,
+      },
+      {
+        src: "/projects/colombo-airport-taxi-route.webp",
+        alt: "Colombo Airport Taxi route page for Colombo Airport to Kandy, showing the route map, pickup and drop-off, a starting price and the start of a search-friendly travel article",
+        caption: "Route page: map, starting price and a written guide for each airport destination, built for search traffic",
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: "/projects/colombo-airport-taxi-admin-trips.webp",
+        alt: "Colombo Airport Taxi admin panel Trip Management page with search, status, payment and direction filters and a table of trips with route, distance, status, payment and amount",
+        caption: "Admin panel: trip management with search, filters, route and distance, payment status and a calendar view",
+        width: 1023,
+        height: 557,
+      },
+      {
+        src: "/projects/colombo-airport-taxi-admin-vehicles.webp",
+        alt: "Colombo Airport Taxi admin panel Vehicle Management page listing five vehicles with photos, type, passenger and luggage capacity, pricing and status",
+        caption: "Admin panel: fleet management with photos, capacity, per-kilometre and fixed pricing, and status",
+        width: 1023,
+        height: 557,
+      },
+      {
+        src: "/projects/colombo-airport-taxi-admin-geo-areas.webp",
+        alt: "Colombo Airport Taxi admin panel Geo Area Management page with an interactive Google map showing service areas drawn as blue polygons around Colombo",
+        caption: "Admin panel: service areas drawn on an interactive map, the base for area-to-area pricing rules",
+        width: 1023,
+        height: 557,
+      },
+      {
+        src: "/projects/colombo-airport-taxi-reviews.webp",
+        alt: "Colombo Airport Taxi home page section showing a 5.0 Google rating from 83 reviews and three recent review cards",
+        caption: "Google reviews on the home page, cached and refreshed daily by a scheduled job",
+        width: 1440,
+        height: 860,
+      },
+    ],
+    architectureDiagrams: [
+      {
+        title: "Full application architecture",
+        svg: "/projects/colombo-airport-taxi-architecture.svg",
+        png: "/projects/colombo-airport-taxi-architecture.png",
+        alt: "Colombo Airport Taxi layered architecture: visitors, passengers and admins use a Next.js customer website and admin panel, which call an AppSync GraphQL API with Cognito authentication, domain Lambda functions, a DynamoDB single table with stream consumers, an aggregation table, SES email and a Stripe webhook.",
+        width: 1700,
+        height: 1130,
+      },
+      {
+        title: "AWS infrastructure",
+        svg: "/projects/colombo-airport-taxi-aws.svg",
+        png: "/projects/colombo-airport-taxi-aws.png",
+        alt: "Colombo Airport Taxi serverless architecture on AWS: customer website and admin panel call AppSync with Cognito sign-in, domain Lambda functions read and write a DynamoDB single table, a change stream feeds consumer Lambdas that send SES emails and update an aggregation table, an API Gateway webhook receives Stripe results, EventBridge refreshes Google reviews daily, and AWS CDK provisions four environments.",
+        width: 2760,
+        height: 1454,
+      },
+    ],
+    keyDecisions: [
+      "Serverless on AWS with CDK: the business pays only for what it uses and there are no servers to run, at the cost of cold starts and some AWS lock-in",
+      "One typed GraphQL API for both the website and the admin panel, with Cognito roles (user, admin, super admin), so access rules are defined in one place",
+      "Prices come from admin-defined area-to-area rules instead of live distance pricing, so the client controls every route price. The trade-off is that every route needs a rule",
+      "A DynamoDB single table with indexes for the main lookups (by user, vehicle, status, driver and payment), chosen for fast reads at low cost. The trade-off is that access patterns must be planned up front",
+      "Dashboard totals are pre-computed from the change stream, so the admin dashboard stays fast as the number of trips grows, at the cost of an extra table to keep correct",
+      "Booking emails are triggered by the change stream, so every change to a trip sends the right email regardless of which app made it",
+      "Google reviews are cached and refreshed once a day, so the home page never waits on Google and shows only real reviews",
+      "Route, destination and blog pages live in data files, so the site generates search-friendly pages without a CMS. The trade-off is that content changes need a deploy",
+    ],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "TanStack Query",
+      "Zustand",
+      "AWS Amplify",
+      "AWS AppSync",
+      "GraphQL",
+      "AWS Lambda",
+      "DynamoDB",
+      "Amazon Cognito",
+      "Amazon S3",
+      "Amazon SES",
+      "EventBridge",
+      "API Gateway",
+      "Stripe",
+      "PayPal",
+      "Google Maps",
+      "AWS CDK",
+    ],
+  },
+  {
     slug: "healthcare-platform-modernization",
     title: "Healthcare platform modernization",
     organization: "QrioMatrix",
+    category: "Company project",
     summary:
       "Modernization of a therapy and rehabilitation platform from legacy architecture to microservices, micro-frontends, and serverless AWS with HIPAA safeguards.",
     architectureTags: ["Frontend", "API", "Events", "Data"],
@@ -259,6 +389,7 @@ export const featuredProjects: FeaturedProject[] = [
     slug: "musicbuff-live-streaming",
     title: "Musicbuff live streaming platform",
     organization: "QrioMatrix",
+    category: "Company project",
     summary:
       "Serverless live and VOD video streaming platform with AWS Media Services, Stripe monetization, Axinom DRM, and multi-role access.",
     architectureTags: ["Media", "API", "Events"],
@@ -303,6 +434,7 @@ export const featuredProjects: FeaturedProject[] = [
     slug: "qr-flash-restaurant-management",
     title: "QR Flash restaurant management system",
     organization: "QrioMatrix",
+    category: "Company project",
     summary:
       "Multi-tenant QR-based restaurant management platform spanning 4 core applications with real-time order tracking and AI-powered recommendations.",
     architectureTags: ["Frontend", "API", "Data", "AI"],
@@ -347,6 +479,7 @@ export const featuredProjects: FeaturedProject[] = [
     slug: "streameg-live-video-platform",
     title: "Streameg live video streaming platform",
     organization: "QrioMatrix",
+    category: "Company project",
     summary:
       "Live video streaming platform for event organizers engineered around serverless AWS Media Services for availability and low latency.",
     architectureTags: ["Frontend", "Media", "API"],

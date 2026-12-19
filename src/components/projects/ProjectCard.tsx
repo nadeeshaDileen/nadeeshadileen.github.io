@@ -35,7 +35,7 @@ export function ProjectCard({ project }: { project: FeaturedProject }) {
           </div>
           {project.organization && (
             <span className="text-xs font-medium text-slate-500">
-              {project.organization}
+              {[project.category, project.organization].filter(Boolean).join(" · ")}
             </span>
           )}
         </div>
