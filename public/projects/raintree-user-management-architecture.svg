@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1040" viewBox="0 0 900 1040" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a-37474f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker><marker id="a-e65100" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e65100"/></marker><marker id="a-5e35b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5e35b1"/></marker><marker id="a-2e7d32" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e7d32"/></marker><marker id="a-8e24aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8e24aa"/></marker><marker id="a-9e9e9e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9e9e9e"/></marker><marker id="a-00838f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00838f"/></marker><marker id="a-3949ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3949ab"/></marker></defs>
+<rect width="900" height="1040" fill="#fff"/>
+<text x="450.0" y="38" font-size="28" font-weight="700" text-anchor="middle" fill="#212121">Raintree: user management service</text>
+<text x="450.0" y="60" font-size="14" text-anchor="middle" fill="#607d8b">A REST service in front of the identity provider. It keeps no datastore of its own.</text>
+<rect x="30" y="80" width="840" height="100" rx="14" fill="#f5f5f5" stroke="#9e9e9e" stroke-width="1.6"/>
+<text x="48" y="106" font-size="16" font-weight="700" fill="#263238">1  People</text>
+<rect x="30" y="200" width="840" height="140" rx="14" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.6"/>
+<text x="48" y="226" font-size="16" font-weight="700" fill="#263238">2  Frontend: callers</text>
+<rect x="30" y="370" width="840" height="120" rx="14" fill="#fff3e0" stroke="#fb8c00" stroke-width="1.6"/>
+<text x="48" y="396" font-size="16" font-weight="700" fill="#263238">3  Integration layer</text>
+<rect x="30" y="520" width="840" height="200" rx="14" fill="#fff8e1" stroke="#f9a825" stroke-width="1.6"/>
+<text x="48" y="546" font-size="16" font-weight="700" fill="#263238">4  Service</text>
+<rect x="30" y="750" width="840" height="130" rx="14" fill="#e8f5e9" stroke="#43a047" stroke-width="1.6"/>
+<text x="48" y="776" font-size="16" font-weight="700" fill="#263238">5  Data and external</text>
+<rect x="60" y="112" width="340" height="56" rx="10" fill="#fff" stroke="#455a64" stroke-width="1.6"/>
+<text x="230.0" y="135.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Support and admin staff</text>
+<text x="230.0" y="153.0" font-size="12" text-anchor="middle" fill="#455a64">manage users and organizations</text>
+<path d="M230,168 L230,240" fill="none" stroke="#9e9e9e" stroke-width="2" marker-end="url(#a-9e9e9e)" stroke-linejoin="round"/>
+<text x="242" y="208" font-size="12.5" font-weight="600" fill="#9e9e9e" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">administer</text>
+<rect x="60" y="240" width="340" height="90" rx="10" fill="#fff" stroke="#1e88e5" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="230.0" y="271.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Admin tooling</text>
+<text x="230.0" y="289.0" font-size="12" text-anchor="middle" fill="#455a64">calls the REST API</text>
+<text x="230.0" y="307.0" font-size="12" text-anchor="middle" fill="#455a64">with a bearer token</text>
+<rect x="60" y="410" width="340" height="80" rx="10" fill="#ffe0b2" stroke="#e65100" stroke-width="1.6"/>
+<text x="230.0" y="436.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">API Gateway REST API</text>
+<text x="230.0" y="454.0" font-size="12" text-anchor="middle" fill="#455a64">custom domain, TLS 1.2 minimum</text>
+<text x="230.0" y="472.0" font-size="12" text-anchor="middle" fill="#455a64">OpenAPI contract</text>
+<rect x="430" y="410" width="400" height="80" rx="10" fill="#fff" stroke="#e65100" stroke-width="1.6"/>
+<text x="630.0" y="445.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Lambda authorizer</text>
+<text x="630.0" y="463.0" font-size="12" text-anchor="middle" fill="#455a64">verifies the bearer token signature and audience</text>
+<path d="M230,330 L230,410" fill="none" stroke="#e65100" stroke-width="3.2" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<text x="242" y="372" font-size="12.5" font-weight="600" fill="#e65100" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">REST + bearer token</text>
+<path d="M400,450 L430,450" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<rect x="60" y="570" width="145" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="132.5" y="601.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Users</text>
+<text x="132.5" y="619.0" font-size="12" text-anchor="middle" fill="#455a64">create, update,</text>
+<text x="132.5" y="637.0" font-size="12" text-anchor="middle" fill="#455a64">block, search</text>
+<rect x="215" y="570" width="145" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="287.5" y="601.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Organizations</text>
+<text x="287.5" y="619.0" font-size="12" text-anchor="middle" fill="#455a64">organizations</text>
+<text x="287.5" y="637.0" font-size="12" text-anchor="middle" fill="#455a64">and members</text>
+<rect x="370" y="570" width="145" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="442.5" y="601.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Import jobs</text>
+<text x="442.5" y="619.0" font-size="12" text-anchor="middle" fill="#455a64">bulk user import,</text>
+<text x="442.5" y="637.0" font-size="12" text-anchor="middle" fill="#455a64">job status, errors</text>
+<rect x="525" y="570" width="145" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="597.5" y="601.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Connections</text>
+<text x="597.5" y="619.0" font-size="12" text-anchor="middle" fill="#455a64">identity connections</text>
+<text x="597.5" y="637.0" font-size="12" text-anchor="middle" fill="#455a64">lookup</text>
+<rect x="680" y="570" width="145" height="90" rx="10" fill="#fff" stroke="#f9a825" stroke-width="1.6"/>
+<text x="752.5" y="601.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Token</text>
+<text x="752.5" y="619.0" font-size="12" text-anchor="middle" fill="#455a64">client credentials</text>
+<text x="752.5" y="637.0" font-size="12" text-anchor="middle" fill="#455a64">to bearer token</text>
+<rect x="60" y="675" width="765" height="36" rx="10" fill="#fffde7" stroke="#f9a825" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="442.5" y="697.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">NestJS on Lambda · request validation · correlation IDs · Datadog tracing</text>
+<path d="M230,490 L230,548" fill="none" stroke="#e65100" stroke-width="3.2" stroke-linejoin="round"/>
+<path d="M132.5,548 L752.5,548" stroke="#e65100" stroke-width="3.2" fill="none"/>
+<path d="M132.5,548 L132.5,570" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<path d="M287.5,548 L287.5,570" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<path d="M442.5,548 L442.5,570" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<path d="M597.5,548 L597.5,570" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<path d="M752.5,548 L752.5,570" fill="none" stroke="#e65100" stroke-width="2.4" marker-end="url(#a-e65100)" stroke-linejoin="round"/>
+<text x="250" y="541" font-size="12.5" font-weight="600" fill="#e65100" stroke="#fff" stroke-width="4" paint-order="stroke">one Lambda function per resource</text>
+<rect x="60" y="790" width="400" height="70" rx="10" fill="#c8e6c9" stroke="#43a047" stroke-width="1.6"/>
+<text x="260.0" y="820.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Auth0 Management API</text>
+<text x="260.0" y="838.0" font-size="12" text-anchor="middle" fill="#455a64">system of record for identities</text>
+<path d="M260,711 L260,790" fill="none" stroke="#2e7d32" stroke-width="2.6" marker-end="url(#a-2e7d32)" stroke-linejoin="round"/>
+<text x="272" y="755" font-size="12.5" font-weight="600" fill="#2e7d32" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">users, organizations, imports</text>
+<rect x="500" y="790" width="330" height="70" rx="10" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.6"/>
+<text x="665.0" y="820.0" font-size="14.5" font-weight="700" text-anchor="middle" fill="#212121">Datadog</text>
+<text x="665.0" y="838.0" font-size="12" text-anchor="middle" fill="#455a64">traces and metrics</text>
+<path d="M665,711 L665,790" fill="none" stroke="#8e24aa" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#a-8e24aa)" stroke-linejoin="round"/>
+<text x="677" y="755" font-size="12.5" font-weight="600" fill="#8e24aa" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke">traces</text>
+<rect x="30" y="905" width="840" height="100" rx="12" fill="#fafafa" stroke="#cfd8dc"/>
+<text x="48" y="931" font-size="14" font-weight="700" fill="#263238">How to read it</text>
+<path d="M48,949 L82,949" stroke="#e65100" stroke-width="3"/>
+<text x="92" y="953" font-size="12.5" fill="#37474f">REST path: admin tooling to the service through API Gateway and the authorizer</text>
+<path d="M48,971 L82,971" stroke="#2e7d32" stroke-width="3"/>
+<text x="92" y="975" font-size="12.5" fill="#37474f">Identity data: the service keeps no datastore of its own</text>
+<path d="M48,993 L82,993" stroke="#8e24aa" stroke-width="3"/>
+<text x="92" y="997" font-size="12.5" fill="#37474f">Observability: traces and metrics from the service</text>
+</svg>

@@ -15,3 +15,7 @@
 npm-debug.log*
 .env*.local
 next-env.d.ts
+
+# agent working files (investigation reports, copied client source material)
+/.agents/
+/AGENTS.md
