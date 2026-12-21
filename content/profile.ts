@@ -22,14 +22,14 @@ export interface Profile {
 export const profile: Profile = {
   name: "Nadeesha Nawagaththegama",
   shortName: "Nadeesha",
-  title: "Technical Lead | Full-Stack Cloud Architect",
+  title: "Senior Full-Stack Engineer | AWS Serverless",
   location: "Sri Lanka",
-  hometown: "Anuradhapura",
+  hometown: "Colombo",
   email: "nadeeshadileen@gmail.com",
   siteUrl: "https://nadeeshadileen.github.io",
-  headline: "I design and build SaaS and AI-native platforms on AWS serverless.",
+  headline: "I design and build SaaS platforms on React, Next.js and AWS serverless.",
   about:
-    "Technical Lead and Full-Stack Cloud Architect with 8+ years of experience. I work across the whole lifecycle, from responsive React and Next.js front ends to serverless AWS backends, API integrations and CI/CD pipelines. I have led teams delivering video streaming and restaurant management platforms, and worked on healthcare systems.",
+    "Senior full-stack engineer with 10+ years in software, the last four building SaaS platforms end to end on React and Next.js front ends and serverless AWS backends (Lambda, AppSync, DynamoDB, Media Services), with API integrations and CI/CD pipelines throughout. I currently lead a small engineering team as Technical Lead at QrioMatrix, while still building the systems myself. I've shipped video streaming, restaurant management, and healthcare platforms.",
   languages: ["English", "Sinhala"],
   interests: ["Travelling", "Reading"],
   links: [
