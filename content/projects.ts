@@ -471,6 +471,7 @@ export const featuredProjects: FeaturedProject[] = [
     category: "Client project",
     summary:
       "A new TypeScript and AWS stack for a practice-management and EHR platform used by outpatient therapy clinics, covering patient self-service, single sign-on and user administration. I led the shared UI component library and the user management service as part of a three-person team.",
+    screenshot: "/projects/raintree-card.webp",
     architectureTags: ["Frontend", "API", "Data"],
     mapPosition: [-5.6, 1.7, -8.0],
     problem:
