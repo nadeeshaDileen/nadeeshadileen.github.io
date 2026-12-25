@@ -11,7 +11,7 @@ import {
 import { HeroSection } from "@/components/hero/HeroSection";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ContactSection } from "@/components/common/ContactSection";
-import { TagList } from "@/components/common/TagList";
+import { SkillTagList } from "@/components/common/SkillTagList";
 
 export default function HomePage() {
   const { seriesPosts, extraPosts } = getWritingData();
@@ -76,7 +76,7 @@ export default function HomePage() {
                     {group.category}
                   </h3>
                   <div className="mt-3">
-                    <TagList items={group.items} />
+                    <SkillTagList items={group.items} />
                   </div>
                 </div>
               ))}
