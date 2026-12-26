@@ -7,13 +7,16 @@ export interface SocialLink {
 export interface Profile {
   name: string;
   shortName: string;
+  /** Alternate spellings/transliterations of the name, for SEO and entity disambiguation. */
+  alternateNames: string[];
   title: string;
   location: string;
   hometown: string;
   email: string;
   siteUrl: string;
   headline: string;
-  about: string;
+  /** Overview paragraphs, rendered as separate <p> elements on the homepage. */
+  about: string[];
   languages: string[];
   interests: string[];
   links: SocialLink[];
@@ -22,14 +25,17 @@ export interface Profile {
 export const profile: Profile = {
   name: "Nadeesha Nawagaththegama",
   shortName: "Nadeesha",
+  alternateNames: ["Nadeesha Navagaththegama", "Nadeesha Nawagattegama"],
   title: "Senior Full-Stack Engineer | AWS Serverless",
   location: "Sri Lanka",
   hometown: "Colombo",
   email: "nadeeshadileen@gmail.com",
   siteUrl: "https://nadeeshadileen.github.io",
   headline: "I design and build SaaS platforms on React, Next.js and AWS serverless.",
-  about:
-    "Senior full-stack engineer with 10+ years in software, the last four building SaaS platforms end to end on React and Next.js front ends and serverless AWS backends (Lambda, AppSync, DynamoDB, Media Services), with API integrations and CI/CD pipelines throughout. I currently lead a small engineering team as Technical Lead at QrioMatrix, while still building the systems myself. I've shipped video streaming, restaurant management, and healthcare platforms.",
+  about: [
+    "Senior Full-Stack Engineer with 10+ years of professional software development experience, specializing in building SaaS platforms and production-ready applications. Experienced in developing modern frontend applications using React, Next.js and TypeScript, alongside scalable backend systems and serverless AWS architectures using Lambda, AppSync, DynamoDB and other cloud services.",
+    "Currently working as a Technical Lead at QrioMatrix, combining hands-on engineering with technical leadership, solution design and end-to-end product delivery. My experience spans video streaming, healthcare, restaurant management and enterprise applications, with a strong focus on building reliable, maintainable and cost-effective software solutions.",
+  ],
   languages: ["English", "Sinhala"],
   interests: ["Travelling", "Reading"],
   links: [

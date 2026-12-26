@@ -39,11 +39,13 @@ export default function HomePage() {
               id="about-heading"
               className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
             >
-              End-to-end delivery from UI to serverless cloud
+              End-to-end software engineering, from user interfaces to scalable cloud infrastructure.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-base">
-              {profile.about}
-            </p>
+            <div className="mt-4 space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base">
+              {profile.about.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
 
             <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-slate-200 pt-5 text-sm">
               <div>

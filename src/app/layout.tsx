@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     default: `${profile.name} — ${profile.title}`,
     template: `%s | ${profile.name}`,
   },
-  description: `${profile.headline} ${profile.about}`,
+  description: `${profile.headline} ${profile.about.join(" ")}`,
   icons: {
     icon: [
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -35,6 +35,23 @@ export const metadata: Metadata = {
   },
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  alternateName: profile.alternateNames,
+  jobTitle: profile.title,
+  description: profile.headline,
+  url: profile.siteUrl,
+  image: `${profile.siteUrl.replace(/\/$/, "")}/avatar.jpg`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: profile.hometown,
+    addressCountry: "LK",
+  },
+  sameAs: profile.links.map((link) => link.href),
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -43,6 +60,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="flex min-h-screen flex-col bg-[#f8faf9] text-slate-900">
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
