@@ -19,11 +19,7 @@ export default function HomePage() {
 
   return (
     <>
-      <HeroSection
-        profile={profile}
-        projects={featuredProjects}
-        assets={assetsManifest}
-      />
+      <HeroSection profile={profile} assets={assetsManifest} />
 
       {/* About & Skills */}
       <section

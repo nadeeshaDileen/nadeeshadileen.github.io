@@ -62,7 +62,6 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col bg-[#f8faf9] text-slate-900">
         <script
           type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <a href="#main-content" className="skip-link">
